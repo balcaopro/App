@@ -839,7 +839,7 @@ function renderAdmin(){
   $("#ad-lista").innerHTML=LOJAS.length?LOJAS.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(l=>{const atras=l.ativo&&l.venceEm&&l.venceEm<h;return`<div class="lj ${l.ativo?"":"off"}">${l.logo?`<img src="${esc(l.logo)}" alt="">`:`<span class="ph">${esc((l.nome||"?")[0])}</span>`}
     <div><div style="font-weight:800;color:var(--br)">${esc(l.nome)} ${l.ativo?'<span class="tag ok">Liberada</span>':'<span class="tag bad">Bloqueada</span>'} ${atras?'<span class="tag bad">Vencida</span>':""}</div>
     <div style="font-size:14px;color:var(--mut);font-weight:600">${l.valor?brl(l.valor)+"/mês · ":""}${l.venceEm?"vence "+esc(dataBR(l.venceEm)):"sem vencimento"} · ${esc((l.logins||[]).join(", ")||"sem login")}</div></div>
-    <div class="acts"><button class="btn sm ${l.ativo?"del":""}" data-tg="${esc(l.id)}">${l.ativo?"Bloquear":"Liberar"}</button>${l.ativo?`<button class="btn sec sm" data-pg="${esc(l.id)}">Pagou (+1 mês)</button>`:""}<button class="btn sec sm" data-ed="${esc(l.id)}">Editar</button><button class="btn sec sm" data-lg="${esc(l.id)}">+ Login</button></div></div>`}).join(""):vazio("Nenhuma empresa ainda. Toque em + Empresa.");
+    <div class="acts"><button class="btn sm ${l.ativo?"del":""}" data-tg="${esc(l.id)}">${l.ativo?"Bloquear":"Liberar"}</button>${l.ativo?`<button class="btn sec sm" data-pg="${esc(l.id)}">Pagou (+1 mês)</button>`:""}<button class="btn sec sm" data-ed="${esc(l.id)}">Editar</button>${(l.logins||[]).length?"":`<button class="btn del sm" data-rm="${esc(l.id)}">Apagar</button>`}<button class="btn sec sm" data-lg="${esc(l.id)}">+ Login</button></div></div>`}).join(""):vazio("Nenhuma empresa ainda. Toque em + Empresa.");
 }
 let adTema="marrom";
 function desenharTemas(){
@@ -876,16 +876,18 @@ $("#f-ad").addEventListener("submit",async e=>{e.preventDefault();const F=store.
   const o={...(adAtual||{ativo:true,criado:Date.now(),logins:[]}),id,nome,sub:$("#ad-sub").value.trim(),zap:z?(z.length<=11?"55"+z:z):"",endereco:$("#ad-end").value.trim(),venceEm:$("#ad-venc").value,valor:num($("#ad-valor").value),logo:adLogo,tema:adTema};
   $("#ad-salvar").disabled=true;
   try{
-    if(!adAtual){await F.setDoc(F.doc(store.db,"lojas",id),{...o,logins:[]});await criarLogin(id,email,senha);await F.updateDoc(F.doc(store.db,"lojas",id),{logins:[email]})}
+    if(!adAtual){await F.setDoc(F.doc(store.db,"lojas",id),{...o,logins:[]});
+      try{await criarLogin(id,email,senha)}catch(e2){await F.deleteDoc(F.doc(store.db,"lojas",id)).catch(()=>{});throw e2}await F.updateDoc(F.doc(store.db,"lojas",id),{logins:[email]})}
     else await F.setDoc(F.doc(store.db,"lojas",id),o);
     $("#d-ad").close();toast(adAtual?"Empresa atualizada":`Empresa criada. Login: ${email}`);
   }catch(err){$("#ad-err").textContent=erroAuth(err.code||err.message)}
   finally{$("#ad-salvar").disabled=false}
 });
 $("#ad-lista").addEventListener("click",async e=>{const F=store.F;
-  const tg=e.target.closest("[data-tg]"),pg=e.target.closest("[data-pg]"),ed=e.target.closest("[data-ed]"),lg=e.target.closest("[data-lg]");
-  const l=LOJAS.find(x=>x.id===(tg||pg||ed||lg)?.dataset[tg?"tg":pg?"pg":ed?"ed":"lg"]);if(!l)return;
+  const tg=e.target.closest("[data-tg]"),pg=e.target.closest("[data-pg]"),ed=e.target.closest("[data-ed]"),lg=e.target.closest("[data-lg]"),rm=e.target.closest("[data-rm]");
+  const l=LOJAS.find(x=>x.id===(tg||pg||ed||lg||rm)?.dataset[tg?"tg":pg?"pg":ed?"ed":lg?"lg":"rm"]);if(!l)return;
   try{
+    if(rm){if((l.logins||[]).length)return;if(!confirm(`Apagar "${l.nome}"? Ela não tem login, então não tem dados.`))return;await F.deleteDoc(F.doc(store.db,"lojas",l.id));toast("Empresa apagada");return}
     if(tg){if(l.ativo&&!confirm(`Bloquear o acesso de ${l.nome}? Os dados ficam guardados.`))return;await F.updateDoc(F.doc(store.db,"lojas",l.id),{ativo:!l.ativo});toast(l.ativo?"Empresa bloqueada":"Empresa liberada")}
     if(pg){const base=l.venceEm&&l.venceEm>hojeISO()?l.venceEm:hojeISO();const d=new Date(base+"T12:00");d.setMonth(d.getMonth()+1);await F.updateDoc(F.doc(store.db,"lojas",l.id),{venceEm:iso(d),ativo:true});toast("Novo vencimento: "+dataBR(iso(d)))}
     if(ed)abrirAd(l);
