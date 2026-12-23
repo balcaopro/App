@@ -119,9 +119,11 @@ header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
 .search{position:relative;margin-bottom:12px}
 .search input{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:0 14px 0 44px;background:#fff;font-size:17px}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-nav.tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;border-radius:14px;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);padding:6px max(6px,calc((100% - 640px)/2)) calc(6px + env(safe-area-inset-bottom));display:flex;gap:2px}
+/* cada aba ocupa a largura do próprio nome e a sobra é dividida por igual, para os nomes nunca encostarem */
+nav.tabs button{flex:1 0 auto;padding:0 3px;white-space:nowrap;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:14px;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer}
 nav.tabs button[aria-current=page]{background:var(--cr2);color:var(--br)}
+@media (max-width:350px){nav.tabs button{font-size:11px;padding:0 1px}}
 dialog{border:0;border-radius:22px;padding:0;width:min(640px,96vw);max-height:92vh;background:var(--cr);color:var(--ink)}
 dialog::backdrop{background:#2B1A0Eaa}
 dialog .dh{position:sticky;top:0;background:var(--br);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;z-index:2}
@@ -147,7 +149,9 @@ dialog .df .btn{flex:1}
 .lj img,.lj .ph{width:56px;height:56px;object-fit:contain;border-radius:12px;background:var(--cr);display:grid;place-items:center;font-weight:800;color:var(--br)}
 .lj .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
 .lj.off{background:#FFF6F4;border-color:var(--pink)}
-nav.tabs.adm{grid-template-columns:repeat(7,minmax(0,1fr))}
+.sub{display:none;gap:4px;padding:4px;margin-bottom:16px;border-radius:16px;background:var(--cr2)}#app.adm .sub{display:flex}
+.sub button{flex:1;min-height:46px;border:0;border-radius:12px;background:transparent;font-weight:800;font-size:15px;color:var(--mut);cursor:pointer}
+.sub button[aria-current=page]{background:var(--br);color:#fff}
 .cx-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff33;font-size:12.5px;font-weight:700;color:var(--y2)}
 .cx-res b{display:block;color:#fff;font-size:15px}
 @media(max-width:420px){.cx-res{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -302,6 +306,7 @@ header img#h-logo{height:40px}
 
 <!-- SEGURANÇA -->
 <section class="view" id="v-seguranca">
+  <div class="sub" role="group" aria-label="Área do dono"><button data-go="admin">Empresas</button><button data-go="seguranca" aria-current="page">Backup</button></div>
   <div class="bar"><h1>Segurança e backup</h1></div>
   <div class="card" id="seg-onde"></div>
   <div class="card">
@@ -336,6 +341,7 @@ header img#h-logo{height:40px}
 </section>
 <!-- PAINEL DO DONO -->
 <section class="view" id="v-admin">
+  <div class="sub" role="group" aria-label="Área do dono"><button data-go="admin" aria-current="page">Empresas</button><button data-go="seguranca">Backup</button></div>
   <div class="bar"><h1>Painel do dono</h1><button class="btn" id="ad-novo">+ Empresa</button></div>
   <div class="note">Aqui você cadastra cada empresa assinante, cria o login dela e libera ou bloqueia o acesso conforme o pagamento. Bloquear não apaga nada. Por privacidade, você não vê os clientes, agendamentos nem orçamentos das empresas.</div>
   <div id="ad-resumo" class="note" hidden></div>
@@ -350,7 +356,7 @@ header img#h-logo{height:40px}
   <button data-go="estoque"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Estoque</button>
   <button data-go="caixa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Caixa</button>
   <button data-go="admin" id="nav-admin" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Dono</button>
-  <button data-go="seguranca"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Backup</button>
+  <button data-go="seguranca" id="nav-seg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Backup</button>
 </nav>
 </div>
 
@@ -640,7 +646,8 @@ function aplicarMarca(){
 
 /* ---------- navegação ---------- */
 let atual="inicio";
-function go(v){atual=v;$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$$("nav.tabs button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.go===v)||b.setAttribute("aria-current",b.dataset.go===v?"page":""));$$("nav.tabs button").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});history.replaceState(null,"","#"+v);scrollTo(0,0);render()}
+function go(v){atual=v;$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));const aba=souAdmin&&v==="seguranca"?"admin":v; /* para o dono, o Backup fica dentro da aba Dono */
+  $$("nav.tabs button").forEach(b=>{if(b.dataset.go===aba)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});history.replaceState(null,"","#"+v);scrollTo(0,0);render()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go)}const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close()});
 
 /* ---------- render ---------- */
@@ -1149,7 +1156,7 @@ if(!FIREBASE_CONFIG){
       store.stop();unLoja?.();unLojas?.();unLoja=unLojas=null;for(const c of COLS)separar(c,[]);
       if(!u){LOJA=null;aplicarMarca();telas("login");return}
       souAdmin=ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||"").toLowerCase());
-      $("#nav-admin").hidden=!souAdmin;document.querySelector("nav.tabs").classList.toggle("adm",souAdmin);
+      $("#nav-admin").hidden=!souAdmin;$("#nav-seg").hidden=souAdmin;$("#app").classList.toggle("adm",souAdmin);
       if(souAdmin)unLojas=F.onSnapshot(F.collection(db,"lojas"),sn=>{LOJAS=sn.docs.map(d=>({...d.data(),id:d.id}));if(atual==="admin")renderAdmin()});
       let perfil=null;try{const p=await F.getDoc(F.doc(db,"usuarios",u.uid));perfil=p.exists()?p.data():null}catch{}
       if(!perfil){if(souAdmin){LOJA={id:"",nome:"Balcão Pro",sub:"Painel do dono",logo:BP_LOGO,tema:"balcao"};aplicarMarca();telas("app");go("admin");return}
