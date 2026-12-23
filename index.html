@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <!--
   BALCÃO PRO · BELLO PELO (pet shop e consultório veterinário)
-  Módulos: Agenda, Orçamentos, Estoque, Segurança e backup.
+  Módulos: Agenda, Orçamentos, Estoque, Caixa, Segurança e backup.
   Onde os dados ficam:
    - Se FIREBASE_CONFIG (abaixo) estiver preenchido: nuvem Firebase com login por e-mail e senha.
-     Coleções em lojas/{empresa}/agenda | orcamentos | estoque. Funciona sem internet e sincroniza depois.
+     Coleções em lojas/{empresa}/agenda | orcamentos | estoque | caixa. Funciona sem internet e sincroniza depois.
    - Se estiver vazio: modo teste, salva só neste aparelho (localStorage bp-*).
 -->
 <head>
@@ -119,7 +119,7 @@ header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
 .search{position:relative;margin-bottom:12px}
 .search input{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:0 14px 0 44px;background:#fff;font-size:17px}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 nav.tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;border-radius:14px;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer}
 nav.tabs button[aria-current=page]{background:var(--cr2);color:var(--br)}
 dialog{border:0;border-radius:22px;padding:0;width:min(640px,96vw);max-height:92vh;background:var(--cr);color:var(--ink)}
@@ -147,7 +147,15 @@ dialog .df .btn{flex:1}
 .lj img,.lj .ph{width:56px;height:56px;object-fit:contain;border-radius:12px;background:var(--cr);display:grid;place-items:center;font-weight:800;color:var(--br)}
 .lj .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
 .lj.off{background:#FFF6F4;border-color:var(--pink)}
-nav.tabs.adm{grid-template-columns:repeat(6,minmax(0,1fr))}
+nav.tabs.adm{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cx-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff33;font-size:12.5px;font-weight:700;color:var(--y2)}
+.cx-res b{display:block;color:#fff;font-size:15px}
+@media(max-width:420px){.cx-res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cx-acts .btn{flex:1 1 auto}
+.cx-formas h3{margin:0 0 6px;font-size:16px;color:var(--br)}
+.cx-l{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-weight:600}.cx-l:last-child{border-bottom:0}.cx-l b{color:var(--br)}
+.cx-v{font-weight:800;color:var(--ok);white-space:nowrap}.row.out .cx-v{color:var(--bad)}
+.cx-dif{font-weight:800;font-size:18px;margin:4px 0 10px}
 .temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .tema{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer;text-align:left;color:var(--ink)}
 .tema i{display:flex;flex:none;border-radius:99px;overflow:hidden;width:34px;height:22px}.tema i b{flex:1}
@@ -251,6 +259,7 @@ header img#h-logo{height:40px}
     <button class="mi" data-go="agenda"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg></span><span><h2>Agenda</h2><p>Banho, tosa e consultas. Tutor, pet, raça e observações.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
     <button class="mi" data-go="orcamentos"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><h2>Orçamentos</h2><p>Serviços e produtos, desconto, parcelamento e envio no WhatsApp.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
     <button class="mi" data-go="estoque"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span><h2>Estoque</h2><p>Rações, medicamentos e acessórios. Avisa quando está acabando.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="mi" data-go="caixa"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span><span><h2>Caixa</h2><p>Abertura, entradas, saídas e fechamento do dia. Mostra se sobrou ou faltou.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
     <button class="mi" data-go="seguranca"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span><h2>Segurança e backup</h2><p>Cópia de segurança, aviso de privacidade e apagar dados de um cliente.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
 </section>
@@ -285,13 +294,19 @@ header img#h-logo{height:40px}
   <div id="es-lista"></div>
 </section>
 
+<!-- CAIXA -->
+<section class="view" id="v-caixa">
+  <div class="bar"><h1>Caixa</h1></div>
+  <div id="cx-corpo"></div>
+</section>
+
 <!-- SEGURANÇA -->
 <section class="view" id="v-seguranca">
   <div class="bar"><h1>Segurança e backup</h1></div>
   <div class="card" id="seg-onde"></div>
   <div class="card">
     <h2 style="font-size:22px">Cópia de segurança</h2>
-    <p style="color:var(--mut);margin:4px 0 12px">Baixe uma cópia de tudo (agenda, orçamentos e estoque) uma vez por semana e guarde no Google Drive ou no computador. O arquivo tem dados de clientes: não mande em grupos.</p>
+    <p style="color:var(--mut);margin:4px 0 12px">Baixe uma cópia de tudo (agenda, orçamentos, estoque e caixa) uma vez por semana e guarde no Google Drive ou no computador. O arquivo tem dados de clientes: não mande em grupos.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="bk-baixar">Baixar cópia agora</button><label class="btn sec" for="bk-arq" style="cursor:pointer">Restaurar de uma cópia</label><input type="file" id="bk-arq" accept=".json,application/json" hidden></div>
     <p id="bk-ultimo" style="color:var(--mut);font-size:14px;margin:10px 0 0"></p>
   </div>
@@ -333,6 +348,7 @@ header img#h-logo{height:40px}
   <button data-go="agenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</button>
   <button data-go="orcamentos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Orçamentos</button>
   <button data-go="estoque"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Estoque</button>
+  <button data-go="caixa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Caixa</button>
   <button data-go="admin" id="nav-admin" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Dono</button>
   <button data-go="seguranca"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Backup</button>
 </nav>
@@ -430,6 +446,53 @@ header img#h-logo{height:40px}
 </dialog>
 <datalist id="cats"><option>Ração</option><option>Petisco</option><option>Medicamento</option><option>Vacina</option><option>Antipulgas</option><option>Shampoo e higiene</option><option>Acessório</option><option>Brinquedo</option><option>Areia e tapete</option></datalist>
 
+<!-- Diálogos do caixa -->
+<dialog id="d-cxab" aria-labelledby="d-cxab-t">
+  <form id="f-cxab" novalidate>
+    <div class="dh"><h2 id="d-cxab-t">Abrir caixa</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div class="f"><label for="cx-ini">Troco na gaveta agora <i>(dinheiro)</i></label><input id="cx-ini" inputmode="decimal" placeholder="R$ 0,00"></div>
+      <p id="cx-ini-dica" style="color:var(--mut);margin:0 0 8px;font-size:14px"></p>
+      <div class="err" id="cxab-err"></div>
+    </div>
+    <div class="df"><button type="submit" class="btn">Abrir caixa</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-cx" aria-labelledby="d-cx-t">
+  <form id="f-cx" novalidate>
+    <div class="dh"><h2 id="d-cx-t">Lançamento</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div class="chips" id="cx-tipo" role="group" aria-label="Tipo de lançamento">
+        <button type="button" class="chip" data-t="entrada" aria-pressed="true">Entrada (recebi)</button>
+        <button type="button" class="chip" data-t="saida" aria-pressed="false">Saída (paguei ou retirei)</button>
+      </div>
+      <div class="f"><label for="cx-desc">Descrição</label><input id="cx-desc" list="cx-sug" autocomplete="off"></div>
+      <div class="g2">
+        <div class="f"><label for="cx-valor">Valor</label><input id="cx-valor" inputmode="decimal" placeholder="R$ 0,00"></div>
+        <div class="f"><label for="cx-forma">Forma de pagamento</label><select id="cx-forma"><option value="dinheiro">Dinheiro</option><option value="pix">Pix</option><option value="debito">Cartão de débito</option><option value="credito">Cartão de crédito</option><option value="outro">Outro</option></select></div>
+      </div>
+      <div class="err" id="cx-err"></div>
+    </div>
+    <div class="df"><button type="button" class="btn del" id="cx-del" hidden>Apagar</button><button type="submit" class="btn">Salvar</button></div>
+  </form>
+</dialog>
+<datalist id="cx-sug"></datalist>
+
+<dialog id="d-cxfe" aria-labelledby="d-cxfe-t">
+  <form id="f-cxfe" novalidate>
+    <div class="dh"><h2 id="d-cxfe-t">Fechar caixa</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div id="cxfe-resumo"></div>
+      <div class="f"><label for="cx-contado">Quanto tem de dinheiro na gaveta? <i>(conte as notas e moedas)</i></label><input id="cx-contado" inputmode="decimal" placeholder="R$ 0,00"></div>
+      <div class="cx-dif" id="cx-dif"></div>
+      <div class="f"><label for="cx-obsf">Observação <i>(opcional)</i></label><textarea id="cx-obsf" placeholder="Ex.: faltou R$ 5,00 de troco dado a mais"></textarea></div>
+      <div class="err" id="cxfe-err"></div>
+    </div>
+    <div class="df"><button type="submit" class="btn">Fechar caixa</button></div>
+  </form>
+</dialog>
+
 <div id="bloq" class="login" hidden><div class="box"><div class="bpmark"><img class="bp-logo" alt="">Balcão <b>Pro</b></div><h1 style="font-size:24px">Acesso pausado</h1><p id="bloq-txt">O acesso desta empresa está pausado. Seus dados continuam guardados e voltam assim que a assinatura for regularizada.</p><button class="btn sec full" id="bloq-sair">Sair</button></div></div>
 
 <dialog id="d-ad" aria-labelledby="d-ad-t">
@@ -484,9 +547,9 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 const fmtTel=t=>{const d=soNum(t);if(d.length===11)return`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;if(d.length===10)return`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;return t||""};
 
 /* ---------- armazenamento ---------- */
-const COLS=["agenda","orcamentos","estoque"];
-const DB={agenda:[],orcamentos:[],estoque:[]};   /* itens ativos */
-const LIX={agenda:[],orcamentos:[],estoque:[]};  /* itens na lixeira (excluido = data) */
+const COLS=["agenda","orcamentos","estoque","caixa"];
+const DB={agenda:[],orcamentos:[],estoque:[],caixa:[]};   /* itens ativos */
+const LIX={agenda:[],orcamentos:[],estoque:[],caixa:[]};  /* itens na lixeira (excluido = data) */
 function separar(c,todos){DB[c]=todos.filter(x=>!x.excluido);LIX[c]=todos.filter(x=>x.excluido)}
 const todos=c=>[...DB[c],...LIX[c]];
 let store;
@@ -586,6 +649,7 @@ function render(){
   if(atual==="agenda")renderAgenda();
   if(atual==="orcamentos")renderOrc();
   if(atual==="estoque")renderEstoque();
+  if(atual==="caixa")renderCaixa();
   if(atual==="seguranca")renderSeg();
   if(atual==="admin")renderAdmin();
 }
@@ -628,6 +692,7 @@ function renderAgenda(){
       <div class="acts">
         <button class="btn zap sm" data-zap="${esc(a.id)}">Confirmar no WhatsApp</button>
         ${a.status!=="concluido"?`<button class="btn sec sm" data-feito="${esc(a.id)}">✓ Concluído</button>`:""}
+        ${a.status==="concluido"&&num(a.valor)>0?(recebido("agenda:"+a.id)?`<span class="tag ok">Recebido no caixa</span>`:`<button class="btn sm" data-cx-rec="agenda:${esc(a.id)}">Receber no caixa</button>`):""}
         <button class="btn sec sm" data-edit="${esc(a.id)}">Editar</button>
       </div></div></div>`;
   }
@@ -737,7 +802,7 @@ function renderOrc(){
   let L=DB.orcamentos.slice().sort((a,b)=>(b.num||0)-(a.num||0));
   if(q)L=L.filter(o=>[o.tutor,o.pet,o.tel,"#"+o.num,String(o.num)].join(" ").toLowerCase().includes(q));
   $("#or-lista").innerHTML=L.length?L.map(o=>`<div class="row"><div class="x"><div class="n">nº ${esc(o.num)} · ${esc(o.tutor)}${o.pet?" ("+esc(o.pet)+")":""} ${o.status==="aprovado"?'<span class="tag ok">Aprovado</span>':""}</div><div class="m">${esc(dataBR(o.data))} · ${o.itens.length} ${o.itens.length===1?"item":"itens"} · <b>${brl(o.total)}</b>${o.parc>1?` · ${o.parc}x`:""}</div></div>
-    ${o.status!=="aprovado"?`<button class="btn sec sm" data-ap="${esc(o.id)}">Aprovar</button>`:""}<button class="btn sm" data-ed="${esc(o.id)}">Abrir</button></div>`).join(""):vazio(q?"Nada encontrado.":"Nenhum orçamento ainda.");
+    ${o.status!=="aprovado"?`<button class="btn sec sm" data-ap="${esc(o.id)}">Aprovar</button>`:recebido("orc:"+o.id)?`<span class="tag ok">Recebido</span>`:`<button class="btn sec sm" data-cx-rec="orc:${esc(o.id)}">Receber</button>`}<button class="btn sm" data-ed="${esc(o.id)}">Abrir</button></div>`).join(""):vazio(q?"Nada encontrado.":"Nenhum orçamento ainda.");
 }
 $("#or-lista").addEventListener("click",async e=>{
   const ed=e.target.closest("[data-ed]"),ap=e.target.closest("[data-ap]");
@@ -785,13 +850,176 @@ $("#f-es").addEventListener("submit",async e=>{e.preventDefault();
   $("#d-es").close();await salvar("estoque",o,"Produto salvo")});
 $("#es-del").addEventListener("click",async()=>{if(!esAtual)return;if(!confirm(`Apagar ${esAtual.nome} do estoque?`))return;$("#d-es").close();await apagar("estoque",esAtual.id,"Produto apagado")});
 
+/* ---------- CAIXA ----------
+   Coleção "caixa" com dois tipos de registro:
+   - tipo "abertura": um por caixa aberto (data, troco inicial em "valor"; ao fechar ganha fechadoEm, esperado, contado, dif)
+   - tipo "mov": cada entrada ou saída, ligada ao caixa pelo campo "sessao"
+   Cada lançamento é um registro separado para dois aparelhos poderem lançar ao mesmo tempo sem um apagar o do outro. */
+const FORMAS={dinheiro:"Dinheiro",pix:"Pix",debito:"Cartão de débito",credito:"Cartão de crédito",outro:"Outro"};
+const SUG_CX={entrada:["Venda de produto","Banho","Tosa","Banho e tosa","Consulta veterinária","Vacina","Reforço de troco"],
+  saida:["Retirada (sangria)","Compra de produto","Pagamento de fornecedor","Despesa (água, luz, lanche)","Vale / adiantamento","Troco devolvido"]};
+const horaAgora=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+const cxSessoes=()=>DB.caixa.filter(x=>x.tipo==="abertura").sort((a,b)=>(b.aberto||0)-(a.aberto||0));
+const cxAberto=()=>cxSessoes().find(s=>!s.fechadoEm)||null;
+const cxMovs=id=>DB.caixa.filter(m=>m.tipo==="mov"&&m.sessao===id).sort((a,b)=>(b.criado||0)-(a.criado||0));
+function cxConta(s){
+  const M=cxMovs(s.id),f={};let ent=0,sai=0,sdin=0,din=num(s.valor);
+  for(const m of M){const v=num(m.valor);
+    if(m.mov==="saida"){sai+=v;if(m.forma==="dinheiro"){din-=v;sdin+=v}}
+    else{ent+=v;f[m.forma]=(f[m.forma]||0)+v;if(m.forma==="dinheiro")din+=v}}
+  return{M,ent,sai,sdin,din,f,res:ent-sai};
+}
+const recebido=orig=>DB.caixa.some(m=>m.origem===orig);
+/* o que já foi feito e ainda não entrou no caixa */
+function cxOrigem(orig){
+  const[t,id]=orig.split(":");
+  if(t==="agenda"){const a=DB.agenda.find(x=>x.id===id);return a&&{orig,desc:`${a.serv} · ${a.pet}`,valor:num(a.valor),forma:"dinheiro"}}
+  if(t==="orc"){const o=DB.orcamentos.find(x=>x.id===id);return o&&{orig,desc:`Orçamento nº ${o.num}`,valor:num(o.total),forma:o.parc>1?"credito":"dinheiro"}}
+}
+function aReceber(){
+  const h=hojeISO();
+  return[...DB.agenda.filter(a=>a.status==="concluido"&&num(a.valor)>0&&a.data>=addDias(h,-1)&&a.data<=h&&!recebido("agenda:"+a.id)).map(a=>"agenda:"+a.id),
+    ...DB.orcamentos.filter(o=>o.status==="aprovado"&&num(o.total)>0&&(o.data||"")>=addDias(h,-30)&&!recebido("orc:"+o.id)).map(o=>"orc:"+o.id)].map(cxOrigem).filter(Boolean);
+}
+const difTxt=d=>Math.abs(d)<0.005?`<b style="color:var(--ok)">Bateu certinho</b>`:d>0?`<b style="color:var(--ok)">Sobrou ${brl(d)}</b>`:`<b style="color:var(--bad)">Faltou ${brl(-d)}</b>`;
+const difTag=d=>Math.abs(d)<0.005?`<span class="tag ok">Bateu</span>`:d>0?`<span class="tag ok">Sobrou ${brl(d)}</span>`:`<span class="tag bad">Faltou ${brl(-d)}</span>`;
+
+let cxVer=null;   /* caixa antigo aberto para consulta (null = caixa de agora) */
+function renderCaixa(){
+  const ab=cxAberto();let s=cxVer?DB.caixa.find(x=>x.id===cxVer&&x.tipo==="abertura"):ab;
+  if(cxVer&&!s){cxVer=null;s=ab}
+  let out=cxVer?`<button class="btn sec sm" data-cx-voltar style="margin-bottom:12px">← Voltar ao caixa de agora</button>`:"";
+  if(!s){
+    out+=`<div class="card"><h2 style="font-size:22px">Caixa fechado</h2><p style="color:var(--mut);margin:4px 0 12px">Abra o caixa no começo do dia dizendo quanto tem de troco na gaveta. Depois lance cada pagamento que entrar e cada dinheiro que sair. No fim do dia, conte a gaveta e feche: o sistema mostra se sobrou ou faltou.</p><button class="btn full" data-cx-abrir>Abrir caixa</button></div>`;
+  }else{
+    const c=cxConta(s),fech=!!s.fechadoEm;
+    out+=`<div class="tot"><small>${fech?"CAIXA FECHADO":"CAIXA ABERTO"} · ${esc(diaNome(s.data))}, ${esc(dataBR(s.data))}${s.hora?" · aberto às "+esc(s.hora):""}</small>
+      <div class="v">${brl(fech?s.contado:c.din)}</div><div class="p">${fech?"de dinheiro contado na gaveta":"de dinheiro que deve ter na gaveta"}</div>
+      <div class="cx-res"><span>Troco inicial<b>${brl(s.valor)}</b></span><span>Entradas<b>${brl(c.ent)}</b></span><span>Saídas<b>${brl(c.sai)}</b></span><span>Resultado<b>${brl(c.res)}</b></span></div></div>`;
+    if(fech)out+=`<div class="note">Fechado em ${esc(new Date(s.fechadoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}${s.por?" por "+esc(s.por):""}. Esperado ${brl(s.esperado)}, contado ${brl(s.contado)}. ${difTxt(num(s.dif))}${s.obsFech?"<br>"+esc(s.obsFech):""}</div>`;
+    out+=`<div class="cx-acts">${fech
+      ?`<button class="btn sec" data-cx-reabrir="${esc(s.id)}">Reabrir este caixa</button>`
+      :`<button class="btn" data-cx-novo="entrada">+ Entrada</button><button class="btn sec" data-cx-novo="saida">− Saída</button><button class="btn dark" data-cx-fechar="${esc(s.id)}">Fechar caixa</button>`}
+      <button class="btn zap" data-cx-zap="${esc(s.id)}">Resumo no WhatsApp</button></div>`;
+    const fs=Object.keys(FORMAS).filter(k=>c.f[k]);
+    if(fs.length)out+=`<div class="card cx-formas"><h3>Recebido por forma de pagamento</h3>${fs.map(k=>`<div class="cx-l"><span>${FORMAS[k]}</span><b>${brl(c.f[k])}</b></div>`).join("")}</div>`;
+    if(!fech){const R=aReceber();if(R.length)out+=`<div class="day">Para receber</div>`+R.map(r=>`<div class="row"><div class="x"><div class="n">${esc(r.desc)}</div><div class="m">${brl(r.valor)} · já concluído, falta lançar no caixa</div></div><button class="btn sm" data-cx-rec="${esc(r.orig)}">Receber</button></div>`).join("")}
+    out+=`<div class="day">Lançamentos</div>`+(c.M.length?c.M.map(m=>`<div class="row ${m.mov==="saida"?"out":""}"><div class="x"><div class="n">${esc(m.desc)}</div><div class="m">${esc(m.hora||"")}${m.data!==s.data?" ("+esc(dataBR(m.data))+")":""} · ${m.mov==="saida"?"Saída":"Entrada"} · ${esc(FORMAS[m.forma]||m.forma)}</div></div><b class="cx-v">${m.mov==="saida"?"−":"+"} ${brl(m.valor)}</b><button class="btn sec sm" data-cx-ed="${esc(m.id)}">Editar</button></div>`).join("")
+      :vazio(fech?"Nenhum lançamento neste caixa.":"Nenhum lançamento ainda. Toque em + Entrada quando receber um pagamento."));
+    if(!fech&&!c.M.length)out+=`<button class="btn del sm" data-cx-cancelar="${esc(s.id)}">Cancelar esta abertura</button>`;
+  }
+  /* resumo do mês e caixas anteriores */
+  const mes=hojeISO().slice(0,7),doMes=cxSessoes().filter(x=>(x.data||"").startsWith(mes));
+  if(doMes.length){let e=0,sa=0;for(const x of doMes){const c=cxConta(x);e+=c.ent;sa+=c.sai}
+    out+=`<div class="note" style="margin-top:16px">${esc(new Date().toLocaleDateString("pt-BR",{month:"long"}).replace(/^./,m=>m.toUpperCase()))} até agora: entradas <b>${brl(e)}</b> · saídas <b>${brl(sa)}</b> · resultado <b>${brl(e-sa)}</b></div>`}
+  const H=cxSessoes().filter(x=>x.id!==s?.id).slice(0,60);
+  if(H.length)out+=`<div class="day">Caixas anteriores</div>`+H.map(x=>{const c=cxConta(x);return`<div class="row"><div class="x"><div class="n">${esc(diaNome(x.data))} · ${esc(dataBR(x.data))} ${x.fechadoEm?difTag(num(x.dif)):'<span class="tag">Aberto</span>'}</div><div class="m">entradas ${brl(c.ent)} · saídas ${brl(c.sai)}</div></div><button class="btn sec sm" data-cx-ver="${esc(x.id)}">Ver</button></div>`}).join("");
+  $("#cx-corpo").innerHTML=out;
+}
+
+/* abrir */
+let cxPend=null;  /* recebimento esperando o caixa ser aberto */
+function abrirCxAb(){
+  $("#f-cxab").reset();$("#cxab-err").textContent="";
+  const ult=cxSessoes().find(x=>x.fechadoEm);
+  $("#cx-ini-dica").textContent=ult?`No último fechamento (${dataBR(ult.data)}) tinha ${brl(ult.contado)} na gaveta.`:"Se não tiver troco, deixe em branco.";
+  if(ult)$("#cx-ini").value=String(num(ult.contado).toFixed(2)).replace(".",",");
+  $("#d-cxab").showModal();
+}
+$("#f-cxab").addEventListener("submit",async e=>{e.preventDefault();
+  if(cxAberto()){$("#d-cxab").close();cxVer=null;toast("O caixa já está aberto");render();return}
+  const o={id:uid(),tipo:"abertura",data:hojeISO(),hora:horaAgora(),aberto:Date.now(),valor:num($("#cx-ini").value)};
+  $("#d-cxab").close();cxVer=null;await salvar("caixa",o,"Caixa aberto");
+  if(cxPend){const p=cxPend;cxPend=null;abrirCx(null,"entrada",p)}
+});
+$("#d-cxab").addEventListener("close",()=>{if(!cxAberto())cxPend=null});
+
+/* lançar */
+let cxAtual=null,cxTipo="entrada",cxOrig=null;
+function cxTipoSet(t){cxTipo=t;$$("#cx-tipo .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t));
+  $("#cx-sug").innerHTML=SUG_CX[t].map(x=>`<option>${esc(x)}</option>`).join("");
+  $("#d-cx-t").textContent=(cxAtual?"Editar ":"")+(t==="saida"?"saída do caixa":"entrada no caixa");
+  $("#d-cx-t").textContent=$("#d-cx-t").textContent.replace(/^./,m=>m.toUpperCase())}
+function abrirCx(m,tipo,pre){
+  cxAtual=m||null;cxOrig=pre?.orig||m?.origem||null;$("#f-cx").reset();$("#cx-err").textContent="";$("#cx-del").hidden=!m;
+  const v=m||pre||{};cxTipoSet(m?.mov||tipo||"entrada");
+  $("#cx-desc").value=v.desc||"";$("#cx-valor").value=v.valor?num(v.valor).toFixed(2).replace(".",","):"";$("#cx-forma").value=v.forma||"dinheiro";
+  $("#d-cx").showModal();if(!v.desc)$("#cx-desc").focus();else if(pre)$("#cx-forma").focus();
+}
+$("#cx-tipo").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)cxTipoSet(b.dataset.t)});
+$("#f-cx").addEventListener("submit",async e=>{e.preventDefault();
+  const s=cxAtual?DB.caixa.find(x=>x.id===cxAtual.sessao):cxAberto();
+  if(!s){$("#cx-err").textContent="O caixa está fechado. Abra o caixa primeiro.";return}
+  const o={...(cxAtual||{id:uid(),tipo:"mov",sessao:s.id,data:hojeISO(),hora:horaAgora(),criado:Date.now()}),mov:cxTipo,desc:$("#cx-desc").value.trim(),valor:num($("#cx-valor").value),forma:$("#cx-forma").value};
+  if(cxOrig)o.origem=cxOrig;
+  if(!o.desc){$("#cx-err").textContent="Escreva o que foi (ex.: Banho do Thor, Compra de ração).";return}
+  if(!(o.valor>0)){$("#cx-err").textContent="Digite o valor.";return}
+  $("#d-cx").close();await salvar("caixa",o,o.mov==="saida"?"Saída lançada":"Entrada lançada");
+});
+$("#cx-del").addEventListener("click",async()=>{if(!cxAtual)return;if(!confirm(`Apagar o lançamento "${cxAtual.desc}"?`))return;$("#d-cx").close();await apagar("caixa",cxAtual.id,"Lançamento apagado")});
+
+/* receber algo da agenda ou do orçamento */
+function cxReceber(orig){
+  if(recebido(orig))return toast("Isso já foi lançado no caixa.");
+  const r=cxOrigem(orig);if(!r)return;
+  if(!cxAberto()){cxPend=r;toast("Abra o caixa para receber");abrirCxAb();return}
+  abrirCx(null,"entrada",r);
+}
+
+/* fechar */
+let cxFechando=null;
+function cxDif(){const c=cxConta(cxFechando),v=$("#cx-contado").value.trim();$("#cx-dif").innerHTML=v?difTxt(num(v)-c.din):""}
+function abrirCxFe(s){
+  cxFechando=s;const c=cxConta(s);$("#f-cxfe").reset();$("#cxfe-err").textContent="";
+  const fs=Object.keys(FORMAS).filter(k=>c.f[k]);
+  $("#cxfe-resumo").innerHTML=`<div class="card cx-formas"><div class="cx-l"><span>Troco inicial</span><b>${brl(s.valor)}</b></div>${fs.map(k=>`<div class="cx-l"><span>Entradas em ${FORMAS[k].toLowerCase()}</span><b>${brl(c.f[k])}</b></div>`).join("")}<div class="cx-l"><span>Saídas em dinheiro</span><b>− ${brl(c.sdin)}</b></div><div class="cx-l"><span>Deve ter em dinheiro na gaveta</span><b>${brl(c.din)}</b></div></div>`;
+  cxDif();$("#d-cxfe").showModal();$("#cx-contado").focus();
+}
+$("#cx-contado").addEventListener("input",cxDif);
+$("#f-cxfe").addEventListener("submit",async e=>{e.preventDefault();
+  if(!$("#cx-contado").value.trim()){$("#cxfe-err").textContent="Conte o dinheiro da gaveta e digite o valor (0 se estiver vazia).";return}
+  const s=DB.caixa.find(x=>x.id===cxFechando?.id);if(!s){$("#d-cxfe").close();return}
+  const c=cxConta(s),contado=num($("#cx-contado").value);
+  const o={...s,fechadoEm:Date.now(),esperado:Math.round(c.din*100)/100,contado,dif:Math.round((contado-c.din)*100)/100,obsFech:$("#cx-obsf").value.trim()};
+  $("#d-cxfe").close();cxVer=null;await salvar("caixa",o,"Caixa fechado");
+});
+
+/* resumo para mandar ao dono */
+function cxTexto(s){
+  const c=cxConta(s),L=[`*Caixa ${LOJA.nome}* · ${dataBR(s.data)}`,"",`Troco inicial: ${brl(s.valor)}`,`Entradas: ${brl(c.ent)}`];
+  for(const k of Object.keys(FORMAS))if(c.f[k])L.push(`   ${FORMAS[k]}: ${brl(c.f[k])}`);
+  L.push(`Saídas: ${brl(c.sai)}`,`*Resultado do dia: ${brl(c.res)}*`,"");
+  if(s.fechadoEm){const d=num(s.dif);L.push(`Dinheiro na gaveta: esperado ${brl(s.esperado)}, contado ${brl(s.contado)}`,Math.abs(d)<0.005?"Bateu certinho ✅":d>0?`Sobrou ${brl(d)}`:`Faltou ${brl(-d)} ⚠️`);if(s.obsFech)L.push(s.obsFech)}
+  else L.push(`Caixa ainda aberto · dinheiro na gaveta agora: ${brl(c.din)}`);
+  return L.join("\n");
+}
+
+$("#cx-corpo").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if("cxAbrir" in d)abrirCxAb();
+  if(d.cxNovo)abrirCx(null,d.cxNovo);
+  if(d.cxEd)abrirCx(DB.caixa.find(x=>x.id===d.cxEd));
+  if(d.cxRec)cxReceber(d.cxRec);
+  if(d.cxFechar){const s=DB.caixa.find(x=>x.id===d.cxFechar);if(s)abrirCxFe(s)}
+  if(d.cxVer){cxVer=d.cxVer;renderCaixa();scrollTo(0,0)}
+  if("cxVoltar" in d){cxVer=null;renderCaixa();scrollTo(0,0)}
+  if(d.cxZap){const s=DB.caixa.find(x=>x.id===d.cxZap);if(s)open(`https://wa.me/?text=${encodeURIComponent(cxTexto(s))}`,"_blank","noopener")}
+  if(d.cxReabrir){const s=DB.caixa.find(x=>x.id===d.cxReabrir);if(!s)return;
+    const ab=cxAberto();if(ab&&ab.id!==s.id)return toast(`Feche antes o caixa de ${dataBR(ab.data)}.`);
+    if(!confirm(`Reabrir o caixa de ${dataBR(s.data)}? A contagem do fechamento será desfeita.`))return;
+    const o={...s};for(const k of ["fechadoEm","esperado","contado","dif","obsFech"])delete o[k];cxVer=null;await salvar("caixa",o,"Caixa reaberto")}
+  if(d.cxCancelar){const s=DB.caixa.find(x=>x.id===d.cxCancelar);if(!s||cxMovs(s.id).length)return;if(!confirm("Cancelar a abertura deste caixa?"))return;await apagar("caixa",s.id,"Abertura cancelada")}
+});
+/* botões "Receber" na agenda e nos orçamentos */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cx-rec]");if(b&&!b.closest("#cx-corpo"))cxReceber(b.dataset.cxRec)});
+
 /* ---------- SEGURANÇA ---------- */
 function renderSeg(){
   const nuvem=store.modo==="nuvem";
   $("#seg-onde").innerHTML=nuvem?`<h2 style="font-size:22px">Seus dados estão na nuvem ✓</h2><p style="color:var(--mut);margin:4px 0 0">Conta conectada: <b>${esc(store.auth.currentUser?.email||"")}</b>. Tudo fica salvo no servidor com login e senha. Se trocar ou apagar o celular, é só entrar de novo. Sem internet, o sistema continua funcionando e envia quando a conexão voltar.</p>`
   :`<h2 style="font-size:22px">Modo teste: dados só neste aparelho</h2><p style="color:var(--mut);margin:4px 0 0">Este sistema ainda não está ligado à nuvem. Se o navegador for limpo ou o celular for trocado, os dados somem. Baixe uma cópia de segurança com frequência até a nuvem ser ligada.</p>`;
   $("#seg-sair").hidden=!nuvem;
-  const nomeItem=(c,o)=>c==="agenda"?`Agendamento: ${o.pet} (${o.tutor}) ${dataBR(o.data)} ${o.hora}`:c==="orcamentos"?`Orçamento nº ${o.num}: ${o.tutor} · ${brl(o.total)}`:`Produto: ${o.nome}`;
+  const nomeItem=(c,o)=>c==="agenda"?`Agendamento: ${o.pet} (${o.tutor}) ${dataBR(o.data)} ${o.hora}`:c==="orcamentos"?`Orçamento nº ${o.num}: ${o.tutor} · ${brl(o.total)}`:c==="caixa"?(o.tipo==="abertura"?`Caixa de ${dataBR(o.data)}`:`Caixa ${dataBR(o.data)}: ${o.mov==="saida"?"saída":"entrada"} ${o.desc} · ${brl(o.valor)}`):`Produto: ${o.nome}`;
   const L=COLS.flatMap(c=>LIX[c].map(o=>({c,o}))).sort((a,b)=>b.o.excluido-a.o.excluido);
   $("#lix-lista").innerHTML=L.length?L.map(({c,o})=>`<div class="row"><div class="x"><div class="n">${esc(nomeItem(c,o))}</div><div class="m">Apagado em ${esc(new Date(o.excluido).toLocaleString("pt-BR"))}</div></div><button class="btn sm" data-rest="${esc(c)}|${esc(o.id)}">Recuperar</button><button class="btn del sm" data-kill="${esc(c)}|${esc(o.id)}" aria-label="Apagar de vez">Apagar de vez</button></div>`).join(""):`<p style="margin:0;color:var(--mut)">A lixeira está vazia.</p>`;
   const fk=nuvem&&LOJA?.id?Object.keys(localStorage).filter(x=>x.startsWith("bp-foto-"+LOJA.id+"-")).sort().reverse():[];
@@ -800,7 +1028,7 @@ function renderSeg(){
   const u=localStorage.getItem("bp-ultimo-backup");$("#bk-ultimo").textContent=u?"Última cópia baixada neste aparelho: "+new Date(+u).toLocaleString("pt-BR"):"Nenhuma cópia baixada neste aparelho ainda.";
 }
 $("#bk-baixar").addEventListener("click",()=>{
-  const data={sistema:"Balcão Pro",loja:LOJA.id,gerado:new Date().toISOString(),agenda:todos("agenda"),orcamentos:todos("orcamentos"),estoque:todos("estoque")};
+  const data={sistema:"Balcão Pro",loja:LOJA.id,gerado:new Date().toISOString(),agenda:todos("agenda"),orcamentos:todos("orcamentos"),estoque:todos("estoque"),caixa:todos("caixa")};
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download=`balcao-pro-${LOJA.id}-backup-${hojeISO()}.json`;document.body.append(a);a.click();a.remove();
   localStorage.setItem("bp-ultimo-backup",Date.now());renderSeg();toast("Cópia baixada");
 });
