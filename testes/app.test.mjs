@@ -1,10 +1,10 @@
 /* App no navegador contra o emulador do Firebase. Ver testes/LEIA.md */
 import { chromium } from 'playwright-core'; import { readFileSync, existsSync } from 'node:fs'; import http from 'node:http';
 const RAIZ = process.env.RAIZ || '.', FB = process.env.FB || 'node_modules/firebase/', SHOT = process.env.SHOT;
-const porta = 5500 + Math.floor(Math.random() * 300), URLB = `http://127.0.0.1:${porta}/`, DONO = 'dono@exemplo.com';
+const porta = 5500 + Math.floor(Math.random() * 300), URLB = `http://127.0.0.1:${porta}/`, DONO = 'balcaopro2026@gmail.com' /* só existe no emulador */;
 const tipo = f => f.endsWith('.js') ? 'text/javascript' : f.endsWith('.wasm') ? 'application/wasm' : f.endsWith('.json') || f.endsWith('.webmanifest') ? 'application/json' : f.endsWith('.png') ? 'image/png' : 'text/html; charset=utf-8';
 const srv = http.createServer((q, r) => { let f = decodeURIComponent(q.url.split(/[?#]/)[0].slice(1)) || 'index.html'; if (f.includes('..') || !existsSync(`${RAIZ}/${f}`)) { r.writeHead(404); return r.end() }
-  let b = readFileSync(`${RAIZ}/${f}`); if (f === 'index.html') b = String(b).replace('["balcaopro2026@gmail.com"]', `["${DONO}"]`).replace(/projectId:"[^"]+"/, 'projectId:"demo-balcao"'); r.writeHead(200, { 'content-type': tipo(f) }); r.end(b) }).listen(porta);
+  let b = readFileSync(`${RAIZ}/${f}`); if (f === 'index.html') b = String(b).replace(/projectId:"[^"]+"/, 'projectId:"demo-balcao"'); r.writeHead(200, { 'content-type': tipo(f) }); r.end(b) }).listen(porta);
 const FS = 'http://127.0.0.1:8080/v1/projects/demo-balcao/databases/(default)/documents/', AU = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=t', DH = { 'content-type': 'application/json', authorization: 'Bearer owner' };
 const enc = o => ({ fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? { stringValue: v } : typeof v === 'boolean' ? { booleanValue: v } : Number.isInteger(v) ? { integerValue: v } : { doubleValue: v }])) });
 const por = (p, o) => fetch(FS + p, { method: 'PATCH', headers: DH, body: JSON.stringify(enc(o)) });
