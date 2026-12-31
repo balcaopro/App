@@ -532,7 +532,7 @@ header img#h-logo{height:40px}
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>{if(typeof v==="number")return v;let s=String(v??"").replace(/[^\d,.-]/g,"");if(s.includes(",")){s=s.replace(/\./g,"").replace(",",".")}const n=parseFloat(s);return isFinite(n)?n:0};
+const num=v=>{if(typeof v==="number")return v;let s=String(v??"").replace(/[^\d,.-]/g,"");if(s.includes(",")){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}const n=parseFloat(s);return isFinite(n)?n:0};
 const brl=n=>(Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const soNum=t=>String(t||"").replace(/\D/g,"");
 const zapNum=t=>{let d=soNum(t);if(!d)return"";if(d.length<=11)d="55"+d;return d};
