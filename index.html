@@ -160,6 +160,21 @@ nav.tabs.adm{grid-template-columns:repeat(7,minmax(0,1fr))}
 .tema{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer;text-align:left;color:var(--ink)}
 .tema i{display:flex;flex:none;border-radius:99px;overflow:hidden;width:34px;height:22px}.tema i b{flex:1}
 .tema[aria-pressed="true"]{border-color:var(--br);box-shadow:0 0 0 3px var(--y)}
+.codf{display:flex;gap:8px}.codf input{flex:1;min-width:0}.codf .btn{flex:none}#es-cod-ler{width:52px;padding:0}
+#f-cod input{min-height:50px;border:2px solid var(--line);border-radius:12px;background:#FFFCF5;padding:10px 12px;font-size:17px}
+.modos{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:var(--cr2)}
+.modos button{flex:1;min-height:46px;padding:0 4px;border:0;border-radius:12px;background:transparent;font-weight:800;font-size:15px;color:var(--mut);cursor:pointer}
+.modos button[aria-pressed=true]{background:var(--br);color:#fff}
+.cam{position:relative;aspect-ratio:4/3;max-height:44vh;width:100%;border-radius:18px;overflow:hidden;background:#000}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .mira{position:absolute;left:8%;right:8%;top:24%;bottom:24%;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 999px #0006;transition:border-color .15s}
+.cam.leu .mira{border-color:#3be37f}
+.cam .luz{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#000a;color:#fff;font-weight:800;cursor:pointer}.cam .luz[aria-pressed=true]{background:#fff;color:#000}
+.cod-st{margin:8px 0 10px;text-align:center;font-weight:600;color:var(--mut)}
+.cod-ok{background:#fff;border:2px solid var(--ok);border-radius:16px;padding:12px 14px;margin-bottom:12px}.cod-ok.av{border-color:var(--bad)}
+.cod-ok b{display:block;font-size:18px;color:var(--br)}.cod-ok p{margin:2px 0 0;font-weight:600}.cod-ok .bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cod-ok .bts .btn{flex:1 1 auto}
+.cod-ok select{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--line);border-radius:12px;background:#FFFCF5;padding:10px 12px;font-size:16px}
+.so-leitor{position:absolute;opacity:0;width:1px;height:1px}label.btn:focus-within{outline:3px solid var(--y);outline-offset:2px}
 pre.rules{white-space:pre-wrap;font-size:12px;background:#2B1A0E;color:#FDF3DC;border-radius:12px;padding:12px;overflow:auto;max-height:300px}
 @media print{
   body{background:#fff;padding:0}header,nav.tabs,.view,.toast{display:none!important}
@@ -288,8 +303,9 @@ header img#h-logo{height:40px}
 <!-- ESTOQUE -->
 <section class="view" id="v-estoque">
   <div class="bar"><h1>Estoque</h1><button class="btn" id="es-novo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Produto</button></div>
+  <button class="btn dark full" id="es-ler" style="margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>Ler código de barras</button>
   <div class="chips" id="es-filtro" role="group" aria-label="Categoria"></div>
-  <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="es-busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></div>
+  <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="es-busca" type="search" placeholder="Buscar por nome ou código" aria-label="Buscar produto"></div>
   <div id="es-resumo" class="note" hidden></div>
   <div id="es-lista"></div>
 </section>
@@ -417,11 +433,27 @@ header img#h-logo{height:40px}
   </form>
 </dialog>
 
+<!-- Leitor de código de barras -->
+<dialog id="d-cod" aria-labelledby="d-cod-t">
+  <div class="dh"><h2 id="d-cod-t">Ler código</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+  <div class="db">
+    <div class="modos" id="cod-modos" role="group" aria-label="O que fazer ao ler">
+      <button type="button" data-m="baixa">Dar baixa</button><button type="button" data-m="entrada">Dar entrada</button><button type="button" data-m="cadastro">Cadastrar</button>
+    </div>
+    <div class="cam" id="cod-cam"><video id="cod-video" playsinline muted autoplay></video><div class="mira" aria-hidden="true"></div><button type="button" class="luz" id="cod-luz" aria-pressed="false" hidden>Luz</button></div>
+    <p class="cod-st" id="cod-st" role="status"></p>
+    <div id="cod-res" aria-live="polite"></div>
+    <form id="f-cod" class="codf" novalidate><input id="cod-man" inputmode="numeric" autocomplete="off" placeholder="Ou digite o código" aria-label="Digitar o código"><button type="submit" class="btn sec">OK</button></form>
+    <label class="btn sec full" style="margin-top:10px">Tirar foto do código<input id="cod-foto" type="file" accept="image/*" capture="environment" class="so-leitor"></label>
+  </div>
+</dialog>
+
 <!-- Diálogo produto -->
 <dialog id="d-es" aria-labelledby="d-es-t">
   <form id="f-es" novalidate>
     <div class="dh"><h2 id="d-es-t">Novo produto</h2><button type="button" data-close aria-label="Fechar">×</button></div>
     <div class="db">
+      <div class="f"><label for="es-cod">Código de barras <i>(opcional)</i></label><div class="codf"><input id="es-cod" autocomplete="off"><button type="button" class="btn dark" id="es-cod-ler" aria-label="Ler o código com a câmera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg></button></div></div>
       <div class="f"><label for="es-nome">Nome do produto</label><input id="es-nome" autocomplete="off" required placeholder="Ex.: Ração Premier Adulto 15kg"></div>
       <div class="g2">
         <div class="f"><label for="es-cat">Categoria</label><input id="es-cat" list="cats" autocomplete="off" placeholder="Ex.: Ração"></div>
@@ -435,10 +467,7 @@ header img#h-logo{height:40px}
         <div class="f"><label for="es-custo">Preço de custo</label><input id="es-custo" inputmode="decimal" placeholder="R$ 0,00"></div>
         <div class="f"><label for="es-venda">Preço de venda</label><input id="es-venda" inputmode="decimal" placeholder="R$ 0,00"></div>
       </div>
-      <div class="g2">
-        <div class="f"><label for="es-val">Validade <i>(opcional)</i></label><input id="es-val" type="date"></div>
-        <div class="f"><label for="es-cod">Código <i>(opcional)</i></label><input id="es-cod" autocomplete="off"></div>
-      </div>
+      <div class="f"><label for="es-val">Validade <i>(opcional)</i></label><input id="es-val" type="date"></div>
       <div class="err" id="es-err"></div>
     </div>
     <div class="df"><button type="button" class="btn del" id="es-del" hidden>Apagar</button><button type="submit" class="btn">Salvar</button></div>
@@ -561,6 +590,7 @@ function localStore(){
   return{
     modo:"local",
     async save(c,o){const a=todos(c).filter(x=>x.id!==o.id);a.push(o);separar(c,a);w(c);render()},
+    async somar(p,n){await this.save("estoque",{...p,qtd:Math.max(0,num(p.qtd)+n)})},
     async destroy(c,id){separar(c,todos(c).filter(x=>x.id!==id));w(c);render()},
     async replaceAll(data){for(const c of COLS){separar(c,Array.isArray(data[c])?data[c]:[]);w(c)}render()}
   };
@@ -585,6 +615,9 @@ async function cloudStore(){
     /* Gravação: aparece na hora (cache do aparelho) e sobe para a nuvem quando houver internet.
        Não esperamos a resposta do servidor para não travar a tela sem internet. */
     async save(c,o){o={...o,atualizado:Date.now(),por:auth.currentUser?.email||""};F.setDoc(F.doc(col(c),o.id),o).catch(falhaGravar)},
+    /* Soma no servidor (n pode ser negativo): dois celulares dando baixa ao mesmo tempo não apagam a conta um do outro. */
+    async somar(p,n){if(typeof p.qtd!=="number")return api.save("estoque",{...p,qtd:Math.max(0,num(p.qtd)+n)});
+      F.updateDoc(F.doc(col("estoque"),p.id),{qtd:F.increment(n),atualizado:Date.now(),por:auth.currentUser?.email||""}).catch(falhaGravar)},
     /* Apagar de vez: as regras só deixam apagar o que já está na lixeira. */
     async destroy(c,id){F.deleteDoc(F.doc(col(c),id)).catch(falhaGravar)},
     async replaceAll(data){const b=F.writeBatch(db);let n=0,ps=[];for(const c of COLS)for(const o of (data[c]||[])){if(!o||!o.id)continue;b.set(F.doc(col(c),String(o.id)),o);if(++n%400===0){ps.push(b.commit());}}ps.push(b.commit());await Promise.all(ps)},
@@ -841,14 +874,124 @@ function abrirEs(p){
   esAtual=p||null;$("#f-es").reset();$("#es-err").textContent="";$("#d-es-t").textContent=p?"Editar produto":"Novo produto";$("#es-del").hidden=!p;
   const v=p||{qtd:0,min:2};const br=x=>x||x===0?String(x).replace(".",","):"";
   $("#es-nome").value=v.nome||"";$("#es-cat").value=v.cat||"";$("#es-un").value=v.un||"un";$("#es-qtd").value=br(v.qtd);$("#es-min").value=br(v.min);$("#es-custo").value=br(v.custo);$("#es-venda").value=br(v.venda);$("#es-val").value=v.val||"";$("#es-cod").value=v.cod||"";
-  $("#d-es").showModal();
+  $("#d-es").showModal();if(!p)$("#es-nome").focus();
 }
 $("#es-novo").addEventListener("click",()=>abrirEs());
 $("#f-es").addEventListener("submit",async e=>{e.preventDefault();
   const o={id:esAtual?.id||uid(),nome:$("#es-nome").value.trim(),cat:$("#es-cat").value.trim(),un:$("#es-un").value,qtd:num($("#es-qtd").value),min:num($("#es-min").value),custo:num($("#es-custo").value),venda:num($("#es-venda").value),val:$("#es-val").value,cod:$("#es-cod").value.trim()};
   if(!o.nome){$("#es-err").textContent="Falta o nome do produto.";return}
-  $("#d-es").close();await salvar("estoque",o,"Produto salvo")});
+  const rep=o.cod&&o.cod!==(esAtual?.cod||"")&&acharCod(o.cod,o.id);if(rep){$("#es-err").textContent=`Esse código já é do produto ${rep.nome}.`;return}
+  $("#d-es").close();await salvar("estoque",o,"Produto salvo");if($("#d-cod").open)codRes(`<div class="cod-ok"><b>${esc(o.nome)}</b><p>Produto salvo · ${qt(o.qtd)} ${esc(o.un)} no estoque</p></div>`)});
 $("#es-del").addEventListener("click",async()=>{if(!esAtual)return;if(!confirm(`Apagar ${esAtual.nome} do estoque?`))return;$("#d-es").close();await apagar("estoque",esAtual.id,"Produto apagado")});
+
+/* ---------- LEITOR DE CÓDIGO DE BARRAS ----------
+   O Safari do iPhone não tem leitor próprio, então usamos o ZXing (pasta leitor/), igual em todos os aparelhos.
+   A imagem da câmera é lida no próprio celular e não é enviada nem guardada. */
+const qt=n=>String(num(n)).replace(".",",");
+/* 789... digitado, lido como UPC (12 números) ou EAN (13, com zero na frente) é o mesmo produto */
+const normCod=c=>{c=String(c||"").trim();return/^\d{11,14}$/.test(c)?c.replace(/^0+/,""):c.toLowerCase()};
+const acharCod=(c,menos)=>{const n=normCod(c);return n?DB.estoque.find(p=>p.id!==menos&&normCod(p.cod)===n):undefined};
+let codModo="baixa",codVez=0,codStream=null,codTimer=0,codPausa=false,codUlt="",codVisto=0,codCand="",codLib=null,codSom=null,codPend="";
+const codDica=()=>({baixa:"Aponte para o código: sai 1 do estoque a cada leitura.",entrada:"Aponte para o código: entra 1 no estoque a cada leitura.",cadastro:"Aponte para o código do produto que quer cadastrar.",campo:"Aponte para o código de barras do produto."})[codModo];
+const codSt=t=>{$("#cod-st").textContent=t};
+const codRes=h=>{$("#cod-res").innerHTML=h};
+function codLeitor(){
+  return codLib||=(async()=>{
+    if(!window.ZXingWASM)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="leitor/zxing_reader.js";s.onload=ok;s.onerror=()=>{s.remove();no(new Error("leitor"))};document.head.append(s)});
+    await ZXingWASM.prepareZXingModule({overrides:{locateFile:f=>new URL("leitor/"+f,document.baseURI).href},fireImmediately:true});
+    return ZXingWASM})().catch(e=>{codLib=null;throw e});
+}
+async function codDecodificar(img){
+  const Z=await codLeitor();
+  const r=await Z.readBarcodes(img,{formats:["EAN13","EAN8","UPCA","UPCE","Code128","Code39","ITF14"],tryHarder:true,tryInvert:false,maxNumberOfSymbols:1});
+  return r.find(x=>x.isValid&&x.text)?.text.trim()||"";
+}
+function codParar(){codVez++;clearTimeout(codTimer);codStream?.getTracks().forEach(t=>t.stop());codStream=null;$("#cod-video").srcObject=null;$("#cod-luz").hidden=true;$("#cod-luz").setAttribute("aria-pressed","false")}
+async function codLigar(){
+  codParar();const vez=codVez;$("#cod-cam").hidden=false;codSt("Abrindo a câmera…");
+  if(!navigator.mediaDevices?.getUserMedia){$("#cod-cam").hidden=true;codSt("Este aparelho não abre a câmera por aqui. Tire uma foto do código ou digite.");return}
+  let st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}})}
+  catch(e){if(vez!==codVez)return;$("#cod-cam").hidden=true;
+    codSt(e?.name==="NotAllowedError"?"A câmera está bloqueada. No iPhone: Ajustes › Apps › Safari › Câmera › Permitir. Depois feche e abra o app. Enquanto isso, tire uma foto do código ou digite.":"Não consegui abrir a câmera. Tire uma foto do código ou digite.");return}
+  if(vez!==codVez){st.getTracks().forEach(t=>t.stop());return}
+  codStream=st;const v=$("#cod-video");v.srcObject=st;v.play().catch(()=>{});
+  const tr=st.getVideoTracks()[0];if(tr.getCapabilities?.().torch)$("#cod-luz").hidden=false;
+  try{await codLeitor()}catch{if(vez===codVez)codSt("Não consegui carregar o leitor. Confira a internet e abra de novo, ou digite o código.");return}
+  if(vez!==codVez)return;codSt(codDica());codLer(vez);
+}
+async function codLer(vez){
+  if(vez!==codVez)return;
+  try{
+    const v=$("#cod-video"),W=v.videoWidth,H=v.videoHeight;
+    if(W&&!codPausa&&!$("#d-es").open||W&&codModo==="campo"){
+      /* recorta só a área da mira, para não ler o produto do lado */
+      const b=v.getBoundingClientRect(),k=Math.min(W/b.width,H/b.height),w=b.width*k*.9,h=b.height*k*.6,e=Math.min(1,1280/w);
+      const c=codLer.c||=document.createElement("canvas");c.width=Math.round(w*e);c.height=Math.round(h*e);
+      const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(v,(W-w)/2,(H-h)/2,w,h,0,0,c.width,c.height);
+      const cod=await codDecodificar(x.getImageData(0,0,c.width,c.height));
+      if(vez!==codVez)return;
+      if(cod&&!codPausa){
+        const t=Date.now();
+        /* o mesmo código parado na frente da câmera conta uma vez só; vale de novo depois de sair por 2,5 s */
+        if(cod===codUlt&&t-codVisto<2500)codVisto=t;
+        else if(cod===codCand){codUlt=cod;codVisto=t;codCand="";codAchou(cod)}
+        else codCand=cod; /* precisa de duas leituras iguais seguidas */
+      }
+    }
+  }catch(e){console.warn("leitor",e)}
+  if(vez===codVez)codTimer=setTimeout(()=>codLer(vez),120);
+}
+function codBip(ok){
+  try{navigator.vibrate?.(ok?60:[60,60,60]);if(!codSom)return;const o=codSom.createOscillator(),g=codSom.createGain();o.frequency.value=ok?1250:320;g.gain.value=.12;o.connect(g).connect(codSom.destination);o.start();o.stop(codSom.currentTime+(ok?.09:.25))}catch{}
+  if(ok){$("#cod-cam").classList.add("leu");setTimeout(()=>$("#cod-cam").classList.remove("leu"),500)}
+}
+function codAchou(cod){
+  if(codModo==="campo"){codBip(true);$("#es-cod").value=cod;$("#d-cod").close();return}
+  const p=acharCod(cod);
+  if(!p){codBip(codModo==="cadastro");codPend=cod;
+    if(codModo==="cadastro"&&!DB.estoque.some(x=>!x.cod)){codNovo();return}
+    codPausa=true;const sem=DB.estoque.filter(x=>!x.cod).sort((a,b)=>a.nome.localeCompare(b.nome));
+    codSt("");codRes(`<div class="cod-ok av"><b>Código ainda não cadastrado</b><p>${esc(cod)}</p>${sem.length?`<select id="cod-liga" aria-label="Ligar a um produto que já existe"><option value="">Já tenho esse produto no estoque…</option>${sem.map(x=>`<option value="${esc(x.id)}">${esc(x.nome)}</option>`).join("")}</select>`:""}<div class="bts"><button type="button" class="btn" data-a="novo">Cadastrar produto</button><button type="button" class="btn sec" data-a="outro">Ler outro</button></div></div>`);return}
+  if(codModo==="cadastro"){codBip(true);codRes("");abrirEs(p);return}
+  codMexer(p,codModo==="baixa"?-1:1);
+}
+function codNovo(){codPausa=false;codRes("");codSt(codDica());abrirEs();$("#es-cod").value=codPend;$("#es-qtd").value="1"}
+async function codMexer(p,n,desfaz){
+  const antes=num(p.qtd);
+  if(n<0&&antes+n<0){codBip(false);codRes(`<div class="cod-ok av"><b>${esc(p.nome)}</b><p>Não dei baixa: só tem ${qt(antes)} ${esc(p.un||"un")} no estoque. Confira a quantidade.</p><div class="bts"><button type="button" class="btn sec" data-a="editar" data-id="${esc(p.id)}">Corrigir quantidade</button></div></div>`);return}
+  codBip(true);await store.somar(p,n);const q=antes+n,un=esc(p.un||"un");
+  codRes(`<div class="cod-ok"><b>${esc(p.nome)}</b><p>${desfaz?"Desfeito":n<0?"Baixa de 1":"Entrada de 1"} · agora tem ${qt(q)} ${un}${p.venda?` · ${brl(p.venda)}`:""}${q<=num(p.min)?' · <span class="tag bad">Acabando</span>':""}</p>${desfaz?"":`<div class="bts"><button type="button" class="btn sec" data-a="desfaz" data-n="${-n}" data-id="${esc(p.id)}">Desfazer</button><button type="button" class="btn" data-a="mais" data-n="${n}" data-id="${esc(p.id)}">${n<0?"Baixar mais 1":"Mais 1"}</button></div>`}</div>`);
+}
+function codModoSet(m){codModo=m;codPausa=false;codUlt=codCand="";$$("#cod-modos button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));codRes("");if(codStream)codSt(codDica())}
+function abrirCod(m){
+  if($("#d-cod").open)$("#d-cod").close();
+  $("#cod-modos").hidden=m==="campo";$("#d-cod-t").textContent=m==="campo"?"Ler código do produto":"Ler código";$("#cod-man").value="";codModoSet(m);
+  try{codSom||=new(window.AudioContext||window.webkitAudioContext)();codSom.resume?.()}catch{} /* o som só pode ser liberado num toque */
+  $("#d-cod").showModal();codLigar();
+}
+$("#es-ler").addEventListener("click",()=>abrirCod("baixa"));
+$("#es-cod-ler").addEventListener("click",()=>abrirCod("campo"));
+$("#cod-modos").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)codModoSet(b.dataset.m)});
+$("#d-cod").addEventListener("close",()=>{if(!$("#d-cod").open)codParar()});
+$("#d-es").addEventListener("close",()=>{codVisto=Date.now()}); /* voltou do cadastro com o produto ainda na mira: não conta de novo */
+$("#f-cod").addEventListener("submit",e=>{e.preventDefault();const c=$("#cod-man").value.trim();if(!c)return;$("#cod-man").value="";codPausa=false;codAchou(c)});
+$("#cod-foto").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;codSt("Lendo a foto…");
+  try{const c=await codDecodificar(f);codPausa=false;if(c){codSt(codStream?codDica():"");codUlt=c;codVisto=Date.now();codAchou(c)}else codSt("Não achei o código na foto. Chegue mais perto, com boa luz, e tente de novo.")}
+  catch{codSt("Não consegui ler a foto. Confira a internet ou digite o código.")}});
+$("#cod-luz").addEventListener("click",async e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true",b=e.currentTarget;try{await codStream.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.setAttribute("aria-pressed",on)}catch{b.hidden=true}});
+$("#cod-res").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,p=DB.estoque.find(x=>x.id===b.dataset.id);
+  if(a==="novo")codNovo();
+  if(a==="outro"){codPausa=false;codUlt=codPend;codVisto=Date.now();codRes("");codSt(codStream?codDica():"")}
+  if(!p)return;
+  if(a==="editar")abrirEs(p);
+  if(a==="desfaz")codMexer(p,Number(b.dataset.n),true);
+  if(a==="mais")codMexer(p,Number(b.dataset.n))});
+$("#cod-res").addEventListener("change",async e=>{if(e.target.id!=="cod-liga")return;const p=DB.estoque.find(x=>x.id===e.target.value);if(!p)return;
+  await store.save("estoque",{...p,cod:codPend});codPausa=false;codUlt=codPend;codVisto=Date.now();codSt(codStream?codDica():"");const n=codModo==="entrada"?1:-1;
+  codRes(`<div class="cod-ok"><b>${esc(p.nome)}</b><p>Código ligado a este produto. O estoque não mudou.</p>${codModo==="cadastro"?"":`<div class="bts"><button type="button" class="btn" data-a="mais" data-n="${n}" data-id="${esc(p.id)}">${n<0?"Dar baixa de 1":"Dar entrada de 1"}</button></div>`}</div>`)});
+/* saiu do app com o leitor aberto: desliga a câmera e religa na volta */
+document.addEventListener("visibilitychange",()=>{if(!$("#d-cod").open)return;if(document.hidden)codParar();else codLigar()});
 
 /* ---------- CAIXA ----------
    Coleção "caixa" com dois tipos de registro:
