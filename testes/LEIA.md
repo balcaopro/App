@@ -8,3 +8,5 @@ npx firebase emulators:start --only firestore,auth --project demo-balcao   # em 
 node testes/regras.test.mjs    # regras de acesso
 node testes/app.test.mjs       # app no navegador
 ```
+
+`sw.js` guarda o programa para abrir sem internet. Ao trocar a versão do Firebase no `index.html`, troque também em `sw.js` e aumente o número de `CACHE`.
