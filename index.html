@@ -98,6 +98,7 @@ header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
 .ag.done{opacity:.6}.ag.miss{border-style:dashed}
 .tag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--y);color:var(--br);margin-right:4px;vertical-align:middle}
 .tag.ok{background:#d5f0df;color:#1d6b40}.tag.bad{background:#fbe0dc;color:var(--bad)}.tag.g{background:var(--cr2)}
+.mi[hidden],[data-so][hidden]{display:none!important}.sub{color:var(--mut);margin:-6px 0 14px;font-weight:600}.row.estn .n,.row.estn .cx-v{opacity:.55}.row.estn .cx-v{text-decoration:line-through}.aud{display:grid;grid-template-columns:52px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.aud.forte{border-left-color:var(--bad)}.aud .h{font-weight:700;color:var(--mut)}.aud .m,.mud{font-size:14px;color:var(--mut);overflow-wrap:anywhere}.mud span{font-weight:700}.mud b{color:var(--ink)}
 .empty{text-align:center;color:var(--mut);padding:28px 10px;font-weight:700}
 .empty svg{display:block;margin:0 auto 8px;color:var(--y)}
 .row{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
@@ -275,6 +276,8 @@ header img#h-logo{height:40px}
     <button class="mi" data-go="orcamentos"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><h2>Orçamentos</h2><p>Serviços e produtos, desconto, parcelamento e envio no WhatsApp.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
     <button class="mi" data-go="estoque"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span><h2>Estoque</h2><p>Rações, medicamentos e acessórios. Avisa quando está acabando.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
     <button class="mi" data-go="caixa"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span><span><h2>Caixa</h2><p>Abertura, entradas, saídas e fechamento do dia. Mostra se sobrou ou faltou.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="mi" data-go="auditoria" data-so="gerencia"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9zM15 5h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3M9 13l2 2 4-4"/></svg></span><span><h2>Auditoria</h2><p>Quem fez o quê e quando. Ninguém consegue apagar.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="mi" data-go="equipe" data-so="chefe"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3-5.5 6.500-5.500s5.900 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.200 2.500 3.500 5.200"/></svg></span><span><h2>Funcionários</h2><p>Crie logins, escolha o cargo e desligue quem saiu.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
     <button class="mi" data-go="seguranca"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span><h2>Segurança e backup</h2><p>Cópia de segurança, aviso de privacidade e apagar dados de um cliente.</p></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
 </section>
@@ -316,11 +319,26 @@ header img#h-logo{height:40px}
   <div id="cx-corpo"></div>
 </section>
 
+<!-- AUDITORIA -->
+<section class="view" id="v-auditoria">
+  <div class="bar"><h1>Auditoria</h1></div>
+  <p class="sub">Tudo que a equipe faz fica registrado aqui. Ninguém consegue editar nem apagar.</p>
+  <div class="g2"><div class="f"><label for="au-de">De</label><input type="date" id="au-de"></div><div class="f"><label for="au-ate">Até</label><input type="date" id="au-ate"></div></div>
+  <div class="g2"><div class="f"><label for="au-area">Área</label><select id="au-area"><option value="">Todas as áreas</option><option value="caixa">Caixa</option><option value="agenda">Agenda</option><option value="orcamentos">Orçamentos</option><option value="estoque">Estoque</option><option value="equipe">Equipe</option><option value="empresa">Empresa</option></select></div><div class="f"><label for="au-quem">Pessoa</label><select id="au-quem"></select></div></div>
+  <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="au-busca" type="search" placeholder="Buscar descrição ou motivo" aria-label="Buscar na auditoria"></div>
+  <div id="au-lista"></div>
+</section>
+<!-- EQUIPE -->
+<section class="view" id="v-equipe">
+  <div class="bar"><h1>Funcionários</h1><button class="btn" id="eq-novo">+ Funcionário</button></div>
+  <div class="note"><b>Operador de caixa:</b> usa agenda, orçamentos, estoque e caixa. <b>Gerente:</b> também estorna, reabre o caixa e vê a auditoria. <b>Administrador:</b> também cuida da equipe, das cópias e apaga de vez.</div>
+  <div id="eq-lista"></div>
+</section>
 <!-- SEGURANÇA -->
 <section class="view" id="v-seguranca">
   <div class="bar"><h1>Segurança e backup</h1></div>
   <div class="card" id="seg-onde"></div>
-  <div class="card">
+  <div class="card" data-so="chefe">
     <h2 style="font-size:22px">Cópia de segurança</h2>
     <p style="color:var(--mut);margin:4px 0 12px">Baixe uma cópia de tudo (agenda, orçamentos, estoque e caixa) uma vez por semana e guarde no Google Drive ou no computador. O arquivo tem dados de clientes: não mande em grupos.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="bk-baixar">Baixar cópia agora</button><label class="btn sec" for="bk-arq" style="cursor:pointer">Restaurar de uma cópia</label><input type="file" id="bk-arq" accept=".json,application/json" hidden></div>
@@ -331,7 +349,7 @@ header img#h-logo{height:40px}
     <p style="color:var(--mut);margin:4px 0 12px">Tudo que é apagado vem para cá e pode ser recuperado. Só some de vez se você apagar aqui dentro.</p>
     <div id="lix-lista"></div>
   </div>
-  <div class="card" id="fotos-card" hidden>
+  <div class="card" id="fotos-card" data-so="chefe" hidden>
     <h2 style="font-size:22px">Cópias automáticas neste aparelho</h2>
     <p style="color:var(--mut);margin:4px 0 12px">Uma cópia por dia, das últimas 7, guardada neste celular ou computador como garantia extra.</p>
     <div id="fotos-lista"></div>
@@ -342,7 +360,7 @@ header img#h-logo{height:40px}
     <div class="note" id="lgpd-txt"><span class="lj-nome">A loja</span> guarda seu nome, telefone e os dados do seu pet (nome, raça e observações de saúde) somente para agendar e realizar os atendimentos e enviar orçamentos. Esses dados não são vendidos nem passados a terceiros. Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados.</div>
     <button class="btn sec" id="lgpd-copiar">Copiar texto</button>
   </div>
-  <div class="card">
+  <div class="card" data-so="chefe">
     <h2 style="font-size:22px">Apagar dados de um cliente</h2>
     <p style="color:var(--mut);margin:4px 0 12px">Quando o tutor pedir, apaga todos os agendamentos e orçamentos ligados ao telefone dele.</p>
     <div class="f"><label for="del-tel">Telefone do tutor</label><input id="del-tel" inputmode="tel" placeholder="(62) 99999-9999"></div>
@@ -475,6 +493,20 @@ header img#h-logo{height:40px}
 </dialog>
 <datalist id="cats"><option>Ração</option><option>Petisco</option><option>Medicamento</option><option>Vacina</option><option>Antipulgas</option><option>Shampoo e higiene</option><option>Acessório</option><option>Brinquedo</option><option>Areia e tapete</option></datalist>
 
+<dialog id="d-eq" aria-labelledby="d-eq-t">
+  <form id="f-eq" novalidate>
+    <div class="dh"><h2 id="d-eq-t">Novo funcionário</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div class="f"><label for="eq-nome">Nome</label><input id="eq-nome" autocomplete="off" maxlength="80"></div>
+      <div class="f"><label for="eq-cargo">Cargo</label><select id="eq-cargo"><option value="operador">Operador de caixa</option><option value="gerente">Gerente</option><option value="admin">Administrador</option></select></div>
+      <div id="eq-novo-box"><div class="f"><label for="eq-email">E-mail de acesso</label><input id="eq-email" type="email" autocomplete="off"></div>
+      <div class="f"><label for="eq-senha">Senha inicial <i>(mín. 8)</i></label><input id="eq-senha" autocomplete="off"></div></div>
+      <div class="err" id="eq-err"></div>
+    </div>
+    <div class="df"><button type="button" class="btn del" id="eq-tirar" hidden>Desligar</button><button type="submit" class="btn" id="eq-salvar">Salvar</button></div>
+  </form>
+</dialog>
+
 <!-- Diálogos do caixa -->
 <dialog id="d-cxab" aria-labelledby="d-cxab-t">
   <form id="f-cxab" novalidate>
@@ -503,10 +535,20 @@ header img#h-logo{height:40px}
       </div>
       <div class="err" id="cx-err"></div>
     </div>
-    <div class="df"><button type="button" class="btn del" id="cx-del" hidden>Apagar</button><button type="submit" class="btn">Salvar</button></div>
+    <div class="df"><button type="submit" class="btn">Salvar</button></div>
   </form>
 </dialog>
 <datalist id="cx-sug"></datalist>
+
+<dialog id="d-mot" aria-labelledby="d-mot-t">
+  <form id="f-mot" novalidate>
+    <div class="dh"><h2 id="d-mot-t">Motivo</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db"><p id="mot-txt" style="margin:0 0 12px;font-weight:600"></p>
+      <div class="f"><label for="mot-in">Motivo</label><input id="mot-in" autocomplete="off" maxlength="300" placeholder="Ex.: valor digitado errado"></div>
+      <div class="err" id="mot-err"></div></div>
+    <div class="df" id="mot-bts"></div>
+  </form>
+</dialog>
 
 <dialog id="d-cxfe" aria-labelledby="d-cxfe-t">
   <form id="f-cxfe" novalidate>
@@ -581,6 +623,19 @@ const DB={agenda:[],orcamentos:[],estoque:[],caixa:[]};   /* itens ativos */
 const LIX={agenda:[],orcamentos:[],estoque:[],caixa:[]};  /* itens na lixeira (excluido = data) */
 function separar(c,todos){DB[c]=todos.filter(x=>!x.excluido);LIX[c]=todos.filter(x=>x.excluido)}
 const todos=c=>[...DB[c],...LIX[c]];
+const BRUTO=Object.fromEntries(COLS.map(c=>[c,new Map()]));  /* como está gravado, para a auditoria comparar */
+const limpo=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined));
+/* ---------- auditoria ---------- */
+/* Dados de clientes não vão para a auditoria, que nunca é apagada (LGPD): registra só que o campo mudou. */
+const PESSOAL=["tutor","tel","pet","raca","obs"],FORA=["atualizado","por","aud","criado","id"];
+function mudou(c,a,b){if(!a)return null;const r={};for(const[k,v]of Object.entries(a)){if(FORA.includes(k)||JSON.stringify(v)===JSON.stringify(b?.[k]))continue;
+  r[k]=(c==="agenda"||c==="orcamentos")&&PESSOAL.includes(k)?(v?"(dado do cliente)":""):typeof v==="object"&&v?JSON.stringify(v).slice(0,1500):v}return r}
+function resumoAud(c,o){return(c==="agenda"?`Agendamento de ${dataBR(o.data)} ${o.hora||""} · ${o.serv||""}`:c==="orcamentos"?`Orçamento nº ${o.num} · ${brl(o.total)}`:c==="estoque"?`Produto: ${o.nome}`
+  :o.tipo==="abertura"?`Caixa de ${dataBR(o.data)} · troco ${brl(o.valor)}`:`${o.mov==="saida"?"Saída":"Entrada"} · ${o.desc} · ${brl(o.valor)}`).slice(0,300)}
+/* ---------- cargos ---------- */
+let CARGO="admin";
+const CARGOS={admin:"Administrador",gerente:"Gerente",operador:"Operador de caixa"};
+const gerencia=()=>CARGO!=="operador",chefe=()=>CARGO==="admin";
 let store;
 
 function localStore(){
@@ -589,7 +644,10 @@ function localStore(){
   const w=c=>{try{localStorage.setItem(key(c),JSON.stringify(todos(c)))}catch{toast("Memória do aparelho cheia: baixe uma cópia de segurança.")}};
   return{
     modo:"local",
-    async save(c,o){const a=todos(c).filter(x=>x.id!==o.id);a.push(o);separar(c,a);w(c);render()},
+    async save(c,o,acao,motivo){const antes=todos(c).find(x=>x.id===o.id)||null,a=todos(c).filter(x=>x.id!==o.id);if(c==="caixa"&&o.tipo==="mov")o.srv=Date.now();if(c==="caixa"&&o.fechadoEm)o.fechadoSrv=Date.now();a.push(o);separar(c,a);w(c);
+      let L=[];try{L=JSON.parse(localStorage.getItem("bp-auditoria")||"[]")}catch{}L.unshift({id:uid(),em:Date.now(),por:"este aparelho",acao:acao||(antes?"alterou":"criou"),col:c,doc:o.id,resumo:resumoAud(c,o),motivo,antes:c==="caixa"?antes:mudou(c,antes,o),depois:c==="caixa"?o:mudou(c,o,antes)});try{localStorage.setItem("bp-auditoria",JSON.stringify(L.slice(0,500)))}catch{}render()},
+    async caixaTx(id,muda,acao,motivo){const x=todos("caixa").find(y=>y.id===id)||null;await this.save("caixa",muda(x&&{...x},cxAberto()?.id||""),acao,motivo)},
+    async auditoria(a,b){let L=[];try{L=JSON.parse(localStorage.getItem("bp-auditoria")||"[]")}catch{}return L.filter(x=>x.em>=+a&&x.em<=+b)},
     async somar(p,n){await this.save("estoque",{...p,qtd:Math.max(0,num(p.qtd)+n)})},
     async destroy(c,id){separar(c,todos(c).filter(x=>x.id!==id));w(c);render()},
     async replaceAll(data){for(const c of COLS){separar(c,Array.isArray(data[c])?data[c]:[]);w(c)}render()}
@@ -613,15 +671,36 @@ async function cloudStore(){
   const api={
     modo:"nuvem",auth,A,F,db,app,
     /* Gravação: aparece na hora (cache do aparelho) e sobe para a nuvem quando houver internet.
-       Não esperamos a resposta do servidor para não travar a tela sem internet. */
-    async save(c,o){o={...o,atualizado:Date.now(),por:auth.currentUser?.email||""};F.setDoc(F.doc(col(c),o.id),o).catch(falhaGravar)},
+       Não esperamos a resposta do servidor para não travar a tela sem internet.
+       Todo item sobe junto com o seu registro de auditoria: ou entram os dois, ou nenhum. */
+    async save(c,o,acao,motivo){const antes=BRUTO[c].get(o.id)||null,b=F.writeBatch(db);api.poe(b,c,o,antes,acao,motivo);b.commit().catch(falhaGravar)},
+    poe(b,c,o,antes,acao,motivo){
+      const u=auth.currentUser,id=uid(),em=F.serverTimestamp();
+      o=limpo({...o,atualizado:Date.now(),por:u?.email||"",aud:id});if(c==="caixa"&&o.tipo==="mov")o.srv=em;if(c==="caixa"&&o.fechadoEm)o.fechadoSrv=em;
+      const cx=c==="caixa",a={id,em,uid:u?.uid||"",por:u?.email||"",acao:acao||(antes?"alterou":"criou"),col:c,doc:o.id,resumo:resumoAud(c,o),aparelho:Date.now(),
+        antes:cx?antes:mudou(c,antes,o),depois:cx?o:mudou(c,o,antes)};
+      if(motivo)a.motivo=motivo;
+      b.set(F.doc(col(c),o.id),o);b.set(F.doc(col("auditoria"),id),a)},
+    /* Abrir, fechar, reabrir e cancelar o caixa: precisa de internet, para nunca haver dois caixas abertos. */
+    async caixaTx(id,muda,acao,motivo){
+      if(!navigator.onLine)throw new Error("Sem internet. Para abrir ou fechar o caixa é preciso estar conectado; os lançamentos funcionam sem internet.");
+      return F.runTransaction(db,async t=>{
+        const re=F.doc(col("estado"),"caixa"),rc=F.doc(col("caixa"),id),e=await t.get(re),c=await t.get(rc);
+        const aberto=e.exists()?e.data().aberto:"",antes=c.exists()?c.data():null,o=muda(antes,aberto);
+        api.poe(t,"caixa",o,antes,acao,motivo);
+        const vai=o.fechadoEm||o.excluido?(aberto===id||!e.exists()?"":aberto):id;if(vai!==aberto||!e.exists())t.set(re,{aberto:vai})},{maxAttempts:3})},
+    async auditoria(desde,ate,n){const q=F.query(col("auditoria"),F.where("em",">=",desde),F.where("em","<=",ate),F.orderBy("em","desc"),F.limit(n));return(await F.getDocs(q)).docs.map(d=>d.data({serverTimestamps:"estimate"}))},
     /* Soma no servidor (n pode ser negativo): dois celulares dando baixa ao mesmo tempo não apagam a conta um do outro. */
     async somar(p,n){if(typeof p.qtd!=="number")return api.save("estoque",{...p,qtd:Math.max(0,num(p.qtd)+n)});
-      F.updateDoc(F.doc(col("estoque"),p.id),{qtd:F.increment(n),atualizado:Date.now(),por:auth.currentUser?.email||""}).catch(falhaGravar)},
+      const u=auth.currentUser,id=uid(),b=F.writeBatch(db);b.update(F.doc(col("estoque"),p.id),{qtd:F.increment(n),atualizado:Date.now(),por:u?.email||"",aud:id});
+      b.set(F.doc(col("auditoria"),id),{id,em:F.serverTimestamp(),uid:u?.uid||"",por:u?.email||"",acao:n<0?"deu baixa":"deu entrada",col:"estoque",doc:p.id,resumo:resumoAud("estoque",p),aparelho:Date.now(),antes:{qtd:p.qtd},depois:{qtd:p.qtd+n}});
+      b.commit().catch(falhaGravar)},
     /* Apagar de vez: as regras só deixam apagar o que já está na lixeira. */
-    async destroy(c,id){F.deleteDoc(F.doc(col(c),id)).catch(falhaGravar)},
-    async replaceAll(data){const b=F.writeBatch(db);let n=0,ps=[];for(const c of COLS)for(const o of (data[c]||[])){if(!o||!o.id)continue;b.set(F.doc(col(c),String(o.id)),o);if(++n%400===0){ps.push(b.commit());}}ps.push(b.commit());await Promise.all(ps)},
-    start(){const pend={};for(const c of COLS){unsubs.push(F.onSnapshot(col(c),{includeMetadataChanges:true},snap=>{separar(c,snap.docs.map(d=>d.data()));pend[c]=snap.metadata.hasPendingWrites;const p=Object.values(pend).some(Boolean);api.pendente=p;
+    async destroy(c,id){const o=BRUTO[c].get(id),u=auth.currentUser,a=uid(),b=F.writeBatch(db);b.delete(F.doc(col(c),id));
+      b.set(F.doc(col("auditoria"),a),{id:a,em:F.serverTimestamp(),uid:u?.uid||"",por:u?.email||"",acao:"apagou de vez",col:c,doc:id,resumo:o?resumoAud(c,o):"",aparelho:Date.now(),antes:null,depois:null});b.commit().catch(falhaGravar)},
+    /* Restaurar cópia: o caixa fica de fora, porque lançamento de caixa não pode ser reescrito. */
+    async replaceAll(data){const ps=[];let b=F.writeBatch(db),n=0;for(const c of COLS)if(c!=="caixa")for(const o of(data[c]||[])){if(!o||!o.id)continue;api.poe(b,c,{...o,id:String(o.id)},BRUTO[c].get(String(o.id))||null,"restaurou da cópia");if(++n%200===0){ps.push(b.commit());b=F.writeBatch(db)}}ps.push(b.commit());await Promise.all(ps)},
+    start(){const pend={};for(const c of COLS){unsubs.push(F.onSnapshot(col(c),{includeMetadataChanges:true},snap=>{separar(c,snap.docs.map(d=>d.data({serverTimestamps:"estimate"})));BRUTO[c]=new Map(snap.docs.map(d=>[d.id,d.data({serverTimestamps:"estimate"})]));pend[c]=snap.metadata.hasPendingWrites;const p=Object.values(pend).some(Boolean);api.pendente=p;
       const m=$("#modo");if(p){m.className="pill warn";m.textContent=navigator.onLine?"Salvando na nuvem…":"Sem internet · salvo no aparelho"}else if(snap.metadata.fromCache&&!navigator.onLine){m.className="pill warn";m.textContent="Sem internet · salvo no aparelho"}else{m.className="pill ok";m.textContent="Nuvem · tudo salvo"}
       render();fotoDiaria()},err=>{toast("Erro ao ler dados: "+(err.code||err.message))}))}},
     stop(){api.ativo=false;unsubs.splice(0).forEach(u=>u())}
@@ -673,7 +752,8 @@ function aplicarMarca(){
 
 /* ---------- navegação ---------- */
 let atual="inicio";
-function go(v){atual=v;$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$$("nav.tabs button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.go===v)||b.setAttribute("aria-current",b.dataset.go===v?"page":""));$$("nav.tabs button").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});history.replaceState(null,"","#"+v);scrollTo(0,0);render()}
+const PODE={auditoria:()=>gerencia(),equipe:()=>chefe(),admin:()=>souAdmin};
+function go(v){if(!$("#v-"+v)||PODE[v]&&!PODE[v]())v="inicio";atual=v;if(v==="auditoria"){$("#au-ate").value=hojeISO();$("#au-de").value||=addDias(hojeISO(),-6);carregarAud()}if(v==="equipe")carregarEquipe();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$$("nav.tabs button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.go===v)||b.setAttribute("aria-current",b.dataset.go===v?"page":""));$$("nav.tabs button").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});history.replaceState(null,"","#"+v);scrollTo(0,0);render()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go)}const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close()});
 
 /* ---------- render ---------- */
@@ -684,6 +764,7 @@ function render(){
   if(atual==="estoque")renderEstoque();
   if(atual==="caixa")renderCaixa();
   if(atual==="seguranca")renderSeg();
+  if(atual==="equipe")renderEquipe();
   if(atual==="admin")renderAdmin();
 }
 function renderInicio(){
@@ -812,7 +893,7 @@ function orMontar(){
 function orValido(o){if(!o.tutor){$("#or-err").textContent="Falta o nome do tutor.";return false}if(!o.itens.length){$("#or-err").textContent="Adicione pelo menos um item.";return false}return true}
 $("#f-or").addEventListener("submit",async e=>{e.preventDefault();const o=orMontar();if(!orValido(o))return;$("#d-or").close();await salvar("orcamentos",o,`Orçamento nº ${o.num} salvo`)});
 function orTexto(o){
-  const L=[`*${LOJA.nome}*`+(LOJA.sub?` · ${LOJA.sub}`:""),`Orçamento nº ${o.num} · ${dataBR(o.data)}`,"",`Tutor: ${o.tutor}`+(o.pet?` · Pet: ${o.pet}`:""),""];
+  const L=[`*${LOJA.nome}*`+(LOJA.sub?` · ${LOJA.sub}`:""),`Orçamento nº ${numOr(o)} · ${dataBR(o.data)}`,"",`Tutor: ${o.tutor}`+(o.pet?` · Pet: ${o.pet}`:""),""];
   for(const i of o.itens)L.push(`• ${i.q}x ${i.d}: ${brl(num(i.q)*num(i.p))}`);
   L.push("");if(o.desc)L.push(`Desconto: −${brl(o.desc)}`);
   L.push(`*Total: ${brl(o.total)}*`);if(o.parc>1)L.push(`ou ${o.parc}x de ${brl(o.valorParc)} ${o.juros>0?"com juros":"sem juros"}`);
@@ -823,18 +904,20 @@ $("#or-pdf").addEventListener("click",async()=>{const o=orMontar();if(!orValido(
 $("#or-del").addEventListener("click",async()=>{if(!orAtual)return;if(!confirm(`Apagar o orçamento nº ${orAtual.num}?`))return;$("#d-or").close();await apagar("orcamentos",orAtual.id,"Orçamento apagado")});
 function imprimir(o){
   $("#print").innerHTML=`<div style="display:flex;align-items:center;gap:16px;border-bottom:3px solid ${(TEMAS[LOJA.tema]||TEMAS.marrom).y};padding-bottom:10px">${LOJA.logo?`<img src="${esc(LOJA.logo)}" alt="">`:""}<div><b style="font-size:20px">${esc(LOJA.nome)}</b><br>${esc(LOJA.sub||"")}<br>${esc(LOJA.endereco||"")}${LOJA.zap?" · WhatsApp "+esc(fmtTel(soNum(LOJA.zap).replace(/^55/,""))):""}</div></div>
-  <h2 style="margin:16px 0 4px">Orçamento nº ${esc(o.num)}</h2><div>Data: ${esc(dataBR(o.data))} · Válido por ${esc(o.validade)} dias</div><div>Tutor: <b>${esc(o.tutor)}</b>${o.tel?" · "+esc(o.tel):""}${o.pet?" · Pet: "+esc(o.pet):""}</div>
+  <h2 style="margin:16px 0 4px">Orçamento nº ${esc(numOr(o))}</h2><div>Data: ${esc(dataBR(o.data))} · Válido por ${esc(o.validade)} dias</div><div>Tutor: <b>${esc(o.tutor)}</b>${o.tel?" · "+esc(o.tel):""}${o.pet?" · Pet: "+esc(o.pet):""}</div>
   <table><thead><tr><th>Descrição</th><th class="r">Qtd</th><th class="r">Preço</th><th class="r">Total</th></tr></thead><tbody>${o.itens.map(i=>`<tr><td>${esc(i.d)}</td><td class="r">${esc(i.q)}</td><td class="r">${brl(num(i.p))}</td><td class="r">${brl(num(i.q)*num(i.p))}</td></tr>`).join("")}</tbody></table>
   ${o.desc?`<div class="r">Subtotal ${brl(o.sub)} · Desconto −${brl(o.desc)}</div>`:""}<div class="r" style="font-size:22px;font-weight:800">Total ${brl(o.total)}</div>${o.parc>1?`<div class="r">${o.parc}x de ${brl(o.valorParc)} ${o.juros>0?"com juros":"sem juros"}</div>`:""}
   ${o.obs?`<p>${esc(o.obs)}</p>`:""}`;
   setTimeout(()=>print(),150);
 }
+/* dois aparelhos sem internet podem criar o mesmo número: o segundo aparece como 12-B */
+const numOr=o=>{const L=todos("orcamentos").filter(x=>x.num===o.num).sort((a,b)=>a.id<b.id?-1:1),i=L.findIndex(x=>x.id===o.id);return i>0?`${o.num}-${String.fromCharCode(65+i)}`:String(o.num)};
 $("#or-busca").addEventListener("input",renderOrc);
 function renderOrc(){
   const q=$("#or-busca").value.trim().toLowerCase();
   let L=DB.orcamentos.slice().sort((a,b)=>(b.num||0)-(a.num||0));
   if(q)L=L.filter(o=>[o.tutor,o.pet,o.tel,"#"+o.num,String(o.num)].join(" ").toLowerCase().includes(q));
-  $("#or-lista").innerHTML=L.length?L.map(o=>`<div class="row"><div class="x"><div class="n">nº ${esc(o.num)} · ${esc(o.tutor)}${o.pet?" ("+esc(o.pet)+")":""} ${o.status==="aprovado"?'<span class="tag ok">Aprovado</span>':""}</div><div class="m">${esc(dataBR(o.data))} · ${o.itens.length} ${o.itens.length===1?"item":"itens"} · <b>${brl(o.total)}</b>${o.parc>1?` · ${o.parc}x`:""}</div></div>
+  $("#or-lista").innerHTML=L.length?L.map(o=>`<div class="row"><div class="x"><div class="n">nº ${esc(numOr(o))} · ${esc(o.tutor)}${o.pet?" ("+esc(o.pet)+")":""} ${o.status==="aprovado"?'<span class="tag ok">Aprovado</span>':""}</div><div class="m">${esc(dataBR(o.data))} · ${o.itens.length} ${o.itens.length===1?"item":"itens"} · <b>${brl(o.total)}</b>${o.parc>1?` · ${o.parc}x`:""}</div></div>
     ${o.status!=="aprovado"?`<button class="btn sec sm" data-ap="${esc(o.id)}">Aprovar</button>`:recebido("orc:"+o.id)?`<span class="tag ok">Recebido</span>`:`<button class="btn sec sm" data-cx-rec="orc:${esc(o.id)}">Receber</button>`}<button class="btn sm" data-ed="${esc(o.id)}">Abrir</button></div>`).join(""):vazio(q?"Nada encontrado.":"Nenhum orçamento ainda.");
 }
 $("#or-lista").addEventListener("click",async e=>{
@@ -1005,19 +1088,23 @@ const horaAgora=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMi
 const cxSessoes=()=>DB.caixa.filter(x=>x.tipo==="abertura").sort((a,b)=>(b.aberto||0)-(a.aberto||0));
 const cxAberto=()=>cxSessoes().find(s=>!s.fechadoEm)||null;
 const cxMovs=id=>DB.caixa.filter(m=>m.tipo==="mov"&&m.sessao===id).sort((a,b)=>(b.criado||0)-(a.criado||0));
+const ms=t=>t?.toMillis?t.toMillis():+t||0;
+const estornado=id=>DB.caixa.some(m=>m.estornoDe===id);
+/* feito sem internet e recebido depois que o caixa já tinha sido fechado */
+const atrasado=(m,s)=>!!(s.fechadoSrv&&m.srv&&ms(m.srv)>ms(s.fechadoSrv));
 function cxConta(s){
   const M=cxMovs(s.id),f={};let ent=0,sai=0,sdin=0,din=num(s.valor);
-  for(const m of M){const v=num(m.valor);
+  for(const m of M){if(m.estornoDe||estornado(m.id)||atrasado(m,s))continue;const v=num(m.valor);
     if(m.mov==="saida"){sai+=v;if(m.forma==="dinheiro"){din-=v;sdin+=v}}
     else{ent+=v;f[m.forma]=(f[m.forma]||0)+v;if(m.forma==="dinheiro")din+=v}}
   return{M,ent,sai,sdin,din,f,res:ent-sai};
 }
-const recebido=orig=>DB.caixa.some(m=>m.origem===orig);
+const recebido=orig=>DB.caixa.some(m=>m.origem===orig&&!m.estornoDe&&!estornado(m.id));
 /* o que já foi feito e ainda não entrou no caixa */
 function cxOrigem(orig){
   const[t,id]=orig.split(":");
   if(t==="agenda"){const a=DB.agenda.find(x=>x.id===id);return a&&{orig,desc:`${a.serv} · ${a.pet}`,valor:num(a.valor),forma:"dinheiro"}}
-  if(t==="orc"){const o=DB.orcamentos.find(x=>x.id===id);return o&&{orig,desc:`Orçamento nº ${o.num}`,valor:num(o.total),forma:o.parc>1?"credito":"dinheiro"}}
+  if(t==="orc"){const o=DB.orcamentos.find(x=>x.id===id);return o&&{orig,desc:`Orçamento nº ${numOr(o)}`,valor:num(o.total),forma:o.parc>1?"credito":"dinheiro"}}
 }
 function aReceber(){
   const h=hojeISO();
@@ -1039,17 +1126,20 @@ function renderCaixa(){
     out+=`<div class="tot"><small>${fech?"CAIXA FECHADO":"CAIXA ABERTO"} · ${esc(diaNome(s.data))}, ${esc(dataBR(s.data))}${s.hora?" · aberto às "+esc(s.hora):""}</small>
       <div class="v">${brl(fech?s.contado:c.din)}</div><div class="p">${fech?"de dinheiro contado na gaveta":"de dinheiro que deve ter na gaveta"}</div>
       <div class="cx-res"><span>Troco inicial<b>${brl(s.valor)}</b></span><span>Entradas<b>${brl(c.ent)}</b></span><span>Saídas<b>${brl(c.sai)}</b></span><span>Resultado<b>${brl(c.res)}</b></span></div></div>`;
-    if(fech)out+=`<div class="note">Fechado em ${esc(new Date(s.fechadoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}${s.por?" por "+esc(s.por):""}. Esperado ${brl(s.esperado)}, contado ${brl(s.contado)}. ${difTxt(num(s.dif))}${s.obsFech?"<br>"+esc(s.obsFech):""}</div>`;
+    if(fech)out+=`<div class="note">Fechado em ${esc(new Date(s.fechadoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}${s.por?" por "+esc(nomeDe(s.por)):""}. Esperado ${brl(s.esperado)}, contado ${brl(s.contado)}. ${difTxt(num(s.dif))}${s.obsFech?"<br>"+esc(s.obsFech):""}</div>`;
+    if(fech&&Math.abs(c.din-num(s.esperado))>=.005)out+=`<div class="note" style="border-color:var(--bad)"><b style="color:var(--bad)">Atenção:</b> os lançamentos de hoje somam ${brl(c.din)}, mas no fechamento eram ${brl(s.esperado)}. Este caixa foi alterado depois de fechado.</div>`;
+    const atr=fech?c.M.filter(m=>atrasado(m,s)):[];if(atr.length)out+=`<div class="note" style="border-color:var(--bad)"><b style="color:var(--bad)">${atr.length===1?"1 lançamento chegou":atr.length+" lançamentos chegaram"} depois do fechamento</b> (feito sem internet) e não ${atr.length===1?"entrou":"entraram"} na conta. ${gerencia()?"Reabra o caixa para conferir e fechar de novo.":"Avise o gerente."}</div>`;
+    if(s.reaberturas)out+=`<div class="note">Este caixa já foi reaberto ${s.reaberturas===1?"1 vez":s.reaberturas+" vezes"}.${gerencia()?" As contagens anteriores estão na Auditoria.":""}</div>`;
     out+=`<div class="cx-acts">${fech
-      ?`<button class="btn sec" data-cx-reabrir="${esc(s.id)}">Reabrir este caixa</button>`
+      ?(gerencia()?`<button class="btn sec" data-cx-reabrir="${esc(s.id)}">Reabrir este caixa</button>`:"")
       :`<button class="btn" data-cx-novo="entrada">+ Entrada</button><button class="btn sec" data-cx-novo="saida">− Saída</button><button class="btn dark" data-cx-fechar="${esc(s.id)}">Fechar caixa</button>`}
       <button class="btn zap" data-cx-zap="${esc(s.id)}">Resumo no WhatsApp</button></div>`;
     const fs=Object.keys(FORMAS).filter(k=>c.f[k]);
     if(fs.length)out+=`<div class="card cx-formas"><h3>Recebido por forma de pagamento</h3>${fs.map(k=>`<div class="cx-l"><span>${FORMAS[k]}</span><b>${brl(c.f[k])}</b></div>`).join("")}</div>`;
     if(!fech){const R=aReceber();if(R.length)out+=`<div class="day">Para receber</div>`+R.map(r=>`<div class="row"><div class="x"><div class="n">${esc(r.desc)}</div><div class="m">${brl(r.valor)} · já concluído, falta lançar no caixa</div></div><button class="btn sm" data-cx-rec="${esc(r.orig)}">Receber</button></div>`).join("")}
-    out+=`<div class="day">Lançamentos</div>`+(c.M.length?c.M.map(m=>`<div class="row ${m.mov==="saida"?"out":""}"><div class="x"><div class="n">${esc(m.desc)}</div><div class="m">${esc(m.hora||"")}${m.data!==s.data?" ("+esc(dataBR(m.data))+")":""} · ${m.mov==="saida"?"Saída":"Entrada"} · ${esc(FORMAS[m.forma]||m.forma)}</div></div><b class="cx-v">${m.mov==="saida"?"−":"+"} ${brl(m.valor)}</b><button class="btn sec sm" data-cx-ed="${esc(m.id)}">Editar</button></div>`).join("")
+    out+=`<div class="day">Lançamentos</div>`+(c.M.length?c.M.map(m=>`<div class="row ${m.mov==="saida"?"out":""} ${m.estornoDe||estornado(m.id)?"estn":""}"><div class="x"><div class="n">${esc(m.desc)} ${m.estornoDe?'<span class="tag">Estorno</span>':estornado(m.id)?'<span class="tag bad">Estornado</span>':""}${atrasado(m,s)?' <span class="tag bad">Chegou depois</span>':""}</div>${m.motivo?`<div class="m">Motivo: ${esc(m.motivo)}</div>`:""}<div class="m">${esc(m.hora||"")}${m.data!==s.data?" ("+esc(dataBR(m.data))+")":""} · ${m.mov==="saida"?"Saída":"Entrada"} · ${esc(FORMAS[m.forma]||m.forma)}${m.por?" · "+esc(nomeDe(m.por)):""}</div></div><b class="cx-v">${(m.mov==="saida")!==!!m.estornoDe?"−":"+"} ${brl(m.valor)}</b>${!fech&&gerencia()&&!m.estornoDe&&!estornado(m.id)?`<button class="btn sec sm" data-cx-est="${esc(m.id)}">Estornar</button>`:""}</div>`).join("")
       :vazio(fech?"Nenhum lançamento neste caixa.":"Nenhum lançamento ainda. Toque em + Entrada quando receber um pagamento."));
-    if(!fech&&!c.M.length)out+=`<button class="btn del sm" data-cx-cancelar="${esc(s.id)}">Cancelar esta abertura</button>`;
+    if(!fech&&!c.M.length&&gerencia())out+=`<button class="btn del sm" data-cx-cancelar="${esc(s.id)}">Cancelar esta abertura</button>`;
   }
   /* resumo do mês e caixas anteriores */
   const mes=hojeISO().slice(0,7),doMes=cxSessoes().filter(x=>(x.data||"").startsWith(mes));
@@ -1062,6 +1152,7 @@ function renderCaixa(){
 
 /* abrir */
 let cxPend=null;  /* recebimento esperando o caixa ser aberto */
+function aplicarCargo(){$$("[data-so]").forEach(e=>e.hidden=e.dataset.so==="chefe"?!chefe():!gerencia())}
 function abrirCxAb(){
   $("#f-cxab").reset();$("#cxab-err").textContent="";
   const ult=cxSessoes().find(x=>x.fechadoEm);
@@ -1072,41 +1163,60 @@ function abrirCxAb(){
 $("#f-cxab").addEventListener("submit",async e=>{e.preventDefault();
   if(cxAberto()){$("#d-cxab").close();cxVer=null;toast("O caixa já está aberto");render();return}
   const o={id:uid(),tipo:"abertura",data:hojeISO(),hora:horaAgora(),aberto:Date.now(),valor:num($("#cx-ini").value)};
-  $("#d-cxab").close();cxVer=null;await salvar("caixa",o,"Caixa aberto");
-  if(cxPend){const p=cxPend;cxPend=null;abrirCx(null,"entrada",p)}
+  if(o.valor<0){$("#cxab-err").textContent="O troco não pode ser negativo.";return}
+  if(!await cxTx("#cxab-err","#f-cxab",o.id,(a,ab)=>{if(ab)throw new Error("O caixa já foi aberto em outro aparelho.");return o},"abriu o caixa"))return;
+  $("#d-cxab").close();cxVer=null;toast("Caixa aberto");
+  if(cxPend){const p=cxPend;cxPend=null;abrirCx("entrada",p)}
 });
-$("#d-cxab").addEventListener("close",()=>{if(!cxAberto())cxPend=null});
+$("#d-cxab").addEventListener("close",()=>{setTimeout(()=>{if(!cxAberto())cxPend=null},1500)});
 
 /* lançar */
-let cxAtual=null,cxTipo="entrada",cxOrig=null;
+let cxTipo="entrada",cxOrig=null,cxNeg=false;
 function cxTipoSet(t){cxTipo=t;$$("#cx-tipo .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===t));
   $("#cx-sug").innerHTML=SUG_CX[t].map(x=>`<option>${esc(x)}</option>`).join("");
-  $("#d-cx-t").textContent=(cxAtual?"Editar ":"")+(t==="saida"?"saída do caixa":"entrada no caixa");
+  $("#d-cx-t").textContent=t==="saida"?"saída do caixa":"entrada no caixa";
   $("#d-cx-t").textContent=$("#d-cx-t").textContent.replace(/^./,m=>m.toUpperCase())}
-function abrirCx(m,tipo,pre){
-  cxAtual=m||null;cxOrig=pre?.orig||m?.origem||null;$("#f-cx").reset();$("#cx-err").textContent="";$("#cx-del").hidden=!m;
-  const v=m||pre||{};cxTipoSet(m?.mov||tipo||"entrada");
+function abrirCx(tipo,pre){
+  cxOrig=pre?.orig||null;cxNeg=false;$("#f-cx").reset();$("#cx-err").textContent="";
+  const v=pre||{};cxTipoSet(tipo||"entrada");
   $("#cx-desc").value=v.desc||"";$("#cx-valor").value=v.valor?num(v.valor).toFixed(2).replace(".",","):"";$("#cx-forma").value=v.forma||"dinheiro";
   $("#d-cx").showModal();if(!v.desc)$("#cx-desc").focus();else if(pre)$("#cx-forma").focus();
 }
 $("#cx-tipo").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)cxTipoSet(b.dataset.t)});
 $("#f-cx").addEventListener("submit",async e=>{e.preventDefault();
-  const s=cxAtual?DB.caixa.find(x=>x.id===cxAtual.sessao):cxAberto();
+  const s=cxAberto();
   if(!s){$("#cx-err").textContent="O caixa está fechado. Abra o caixa primeiro.";return}
-  const o={...(cxAtual||{id:uid(),tipo:"mov",sessao:s.id,data:hojeISO(),hora:horaAgora(),criado:Date.now()}),mov:cxTipo,desc:$("#cx-desc").value.trim(),valor:num($("#cx-valor").value),forma:$("#cx-forma").value};
-  if(cxOrig)o.origem=cxOrig;
-  if(!o.desc){$("#cx-err").textContent="Escreva o que foi (ex.: Banho do Thor, Compra de ração).";return}
+  const o={id:uid(),tipo:"mov",sessao:s.id,data:hojeISO(),hora:horaAgora(),criado:Date.now(),mov:cxTipo,desc:$("#cx-desc").value.trim(),valor:num($("#cx-valor").value),forma:$("#cx-forma").value};
+  if(cxOrig){if(recebido(cxOrig)){$("#cx-err").textContent="Isso já foi lançado no caixa.";return}
+    /* código fixo por recebimento: dois aparelhos não conseguem receber a mesma coisa duas vezes */
+    o.origem=cxOrig;o.id="rec-"+cxOrig.replace(":","-")+"-"+DB.caixa.filter(m=>m.origem===cxOrig).length}
+  if(!o.desc){$("#cx-err").textContent="Escreva o que foi (ex.: Compra de ração).";return}
   if(!(o.valor>0)){$("#cx-err").textContent="Digite o valor.";return}
-  $("#d-cx").close();await salvar("caixa",o,o.mov==="saida"?"Saída lançada":"Entrada lançada");
+  const din=cxConta(s).din;if(o.mov==="saida"&&o.forma==="dinheiro"&&o.valor>din+.004&&cxNeg!==o.valor){cxNeg=o.valor;$("#cx-err").textContent=`A gaveta só deve ter ${brl(din)}. Confira o valor ou toque em Salvar de novo para lançar mesmo assim.`;return}
+  $("#d-cx").close();await salvar("caixa",o,o.mov==="saida"?"Saída lançada":"Entrada lançada",o.mov==="saida"?"lançou saída":"lançou entrada");
 });
-$("#cx-del").addEventListener("click",async()=>{if(!cxAtual)return;if(!confirm(`Apagar o lançamento "${cxAtual.desc}"?`))return;$("#d-cx").close();await apagar("caixa",cxAtual.id,"Lançamento apagado")});
+
+/* estornar: o lançamento original continua na lista, riscado, e deixa de contar */
+let pedMot=null;
+function pedirMotivo(t,txt,bts,fn){pedMot=fn;$("#d-mot-t").textContent=t;$("#mot-txt").textContent=txt;$("#mot-in").value="";$("#mot-err").textContent="";$("#mot-bts").innerHTML=bts.map(([v,l,c])=>`<button type="submit" value="${v}" class="btn ${c||""}">${l}</button>`).join("");$("#d-mot").showModal();$("#mot-in").focus()}
+$("#f-mot").addEventListener("submit",async e=>{e.preventDefault();const m=$("#mot-in").value.trim();if(m.length<3){$("#mot-err").textContent="Escreva o motivo.";return}
+  const b=e.submitter;b.disabled=true;try{await pedMot(m,b.value);$("#d-mot").close()}catch(err){$("#mot-err").textContent=erroCx(err)}finally{b.disabled=false}});
+function estornar(m){
+  pedirMotivo("Estornar lançamento",`${m.desc} · ${brl(m.valor)}. O lançamento continua no histórico, mas deixa de contar.`,[["so","Só estornar","sec"],["novo","Estornar e lançar certo"]],async(motivo,v)=>{
+    const s=cxAberto();if(!s||s.id!==m.sessao)throw new Error("Este caixa está fechado. Reabra para estornar.");if(estornado(m.id))throw new Error("Este lançamento já foi estornado.");
+    const o={id:"est-"+m.id,tipo:"mov",estornoDe:m.id,sessao:m.sessao,data:hojeISO(),hora:horaAgora(),criado:Date.now(),mov:m.mov,desc:("Estorno: "+m.desc).slice(0,300),valor:m.valor,forma:m.forma,motivo:motivo.slice(0,300)};if(m.origem)o.origem=m.origem;
+    await salvar("caixa",o,"Lançamento estornado","estornou",motivo.slice(0,300));
+    if(v==="novo")setTimeout(()=>abrirCx(m.mov,{desc:m.desc,valor:m.valor,forma:m.forma,orig:m.origem}),50)})
+}
+const erroCx=e=>e?.code==="permission-denied"?"O sistema não permitiu. Outro aparelho pode ter mudado o caixa, ou seu cargo não faz isso.":e?.code==="unavailable"?"Sem internet. Tente de novo quando a conexão voltar.":e?.message||"Não deu certo. Tente de novo.";
+async function cxTx(err,form,id,muda,acao,motivo){const b=$(form+" button[type=submit]");b.disabled=true;$(err).textContent="";try{await store.caixaTx(id,muda,acao,motivo);return true}catch(e){$(err).textContent=erroCx(e);return false}finally{b.disabled=false}}
 
 /* receber algo da agenda ou do orçamento */
 function cxReceber(orig){
   if(recebido(orig))return toast("Isso já foi lançado no caixa.");
   const r=cxOrigem(orig);if(!r)return;
   if(!cxAberto()){cxPend=r;toast("Abra o caixa para receber");abrirCxAb();return}
-  abrirCx(null,"entrada",r);
+  abrirCx("entrada",r);
 }
 
 /* fechar */
@@ -1122,9 +1232,11 @@ $("#cx-contado").addEventListener("input",cxDif);
 $("#f-cxfe").addEventListener("submit",async e=>{e.preventDefault();
   if(!$("#cx-contado").value.trim()){$("#cxfe-err").textContent="Conte o dinheiro da gaveta e digite o valor (0 se estiver vazia).";return}
   const s=DB.caixa.find(x=>x.id===cxFechando?.id);if(!s){$("#d-cxfe").close();return}
-  const c=cxConta(s),contado=num($("#cx-contado").value);
-  const o={...s,fechadoEm:Date.now(),esperado:Math.round(c.din*100)/100,contado,dif:Math.round((contado-c.din)*100)/100,obsFech:$("#cx-obsf").value.trim()};
-  $("#d-cxfe").close();cxVer=null;await salvar("caixa",o,"Caixa fechado");
+  const contado=num($("#cx-contado").value);if(contado<0){$("#cxfe-err").textContent="O valor contado não pode ser negativo.";return}
+  if(store.pendente){$("#cxfe-err").textContent="Ainda há lançamentos subindo para a nuvem. Espere aparecer “tudo salvo” e feche de novo.";return}
+  const c=cxConta(s),f={fechadoEm:Date.now(),esperado:Math.round(c.din*100)/100,contado,dif:Math.round((contado-c.din)*100)/100,obsFech:$("#cx-obsf").value.trim()};
+  if(!await cxTx("#cxfe-err","#f-cxfe",s.id,a=>{if(!a||a.fechadoEm)throw new Error("Este caixa já foi fechado em outro aparelho.");return{...a,...f}},"fechou o caixa"))return;
+  $("#d-cxfe").close();cxVer=null;toast("Caixa fechado");
 });
 
 /* resumo para mandar ao dono */
@@ -1140,8 +1252,8 @@ function cxTexto(s){
 $("#cx-corpo").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if("cxAbrir" in d)abrirCxAb();
-  if(d.cxNovo)abrirCx(null,d.cxNovo);
-  if(d.cxEd)abrirCx(DB.caixa.find(x=>x.id===d.cxEd));
+  if(d.cxNovo)abrirCx(d.cxNovo);
+  if(d.cxEst)estornar(DB.caixa.find(x=>x.id===d.cxEst));
   if(d.cxRec)cxReceber(d.cxRec);
   if(d.cxFechar){const s=DB.caixa.find(x=>x.id===d.cxFechar);if(s)abrirCxFe(s)}
   if(d.cxVer){cxVer=d.cxVer;renderCaixa();scrollTo(0,0)}
@@ -1149,12 +1261,62 @@ $("#cx-corpo").addEventListener("click",async e=>{
   if(d.cxZap){const s=DB.caixa.find(x=>x.id===d.cxZap);if(s)open(`https://wa.me/?text=${encodeURIComponent(cxTexto(s))}`,"_blank","noopener")}
   if(d.cxReabrir){const s=DB.caixa.find(x=>x.id===d.cxReabrir);if(!s)return;
     const ab=cxAberto();if(ab&&ab.id!==s.id)return toast(`Feche antes o caixa de ${dataBR(ab.data)}.`);
-    if(!confirm(`Reabrir o caixa de ${dataBR(s.data)}? A contagem do fechamento será desfeita.`))return;
-    const o={...s};for(const k of ["fechadoEm","esperado","contado","dif","obsFech"])delete o[k];cxVer=null;await salvar("caixa",o,"Caixa reaberto")}
-  if(d.cxCancelar){const s=DB.caixa.find(x=>x.id===d.cxCancelar);if(!s||cxMovs(s.id).length)return;if(!confirm("Cancelar a abertura deste caixa?"))return;await apagar("caixa",s.id,"Abertura cancelada")}
+    pedirMotivo("Reabrir caixa",`Caixa de ${dataBR(s.data)}, contado ${brl(s.contado)}. A contagem anterior fica guardada na Auditoria.`,[["ok","Reabrir"]],async m=>{
+      await store.caixaTx(s.id,(a,aberto)=>{if(!a?.fechadoEm)throw new Error("Este caixa já está aberto.");if(aberto)throw new Error("Já existe um caixa aberto. Feche-o antes.");
+        const o={...a,reaberturas:(a.reaberturas||0)+1};for(const k of ["fechadoEm","fechadoSrv","esperado","contado","dif","obsFech"])delete o[k];return o},"reabriu o caixa",m.slice(0,300));cxVer=null;toast("Caixa reaberto")})}
+  if(d.cxCancelar){const s=DB.caixa.find(x=>x.id===d.cxCancelar);if(!s||cxMovs(s.id).length)return;if(!confirm("Cancelar a abertura deste caixa?"))return;try{await store.caixaTx(s.id,a=>({...a,excluido:Date.now()}),"cancelou a abertura");toast("Abertura cancelada")}catch(err){toast(erroCx(err))}}
 });
 /* botões "Receber" na agenda e nos orçamentos */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cx-rec]");if(b&&!b.closest("#cx-corpo"))cxReceber(b.dataset.cxRec)});
+
+/* ---------- AUDITORIA ---------- */
+let EQUIPE=[],AUD=[],audLim=200;
+const nomeDe=e=>EQUIPE.find(x=>x.email===e)?.nome||String(e||"").split("@")[0];
+const COLN={caixa:"Caixa",agenda:"Agenda",orcamentos:"Orçamentos",estoque:"Estoque",equipe:"Equipe",empresa:"Empresa"};
+const CAMPO={valor:"Valor",desc:"Descrição",mov:"Tipo",forma:"Pagamento",contado:"Contado",esperado:"Esperado",dif:"Diferença",obsFech:"Observação",qtd:"Quantidade",min:"Aviso de estoque",custo:"Custo",venda:"Venda",nome:"Nome",cat:"Categoria",un:"Unidade",val:"Validade",cod:"Código",data:"Data",hora:"Hora",serv:"Serviço",status:"Situação",total:"Total",desc_:"Desconto",parc:"Parcelas",itens:"Itens",tutor:"Tutor",tel:"Telefone",pet:"Pet",raca:"Raça",obs:"Observações",porte:"Porte",cargo:"Cargo",ativo:"Acesso",reaberturas:"Reaberturas",excluido:"Apagado",sub:"Frase",zap:"WhatsApp",endereco:"Endereço",tema:"Cores",logo:"Logo"};
+const DINH=["valor","contado","esperado","dif","custo","venda","total","sub_"];
+function audValor(k,v){if(v===undefined||v===null||v==="")return"vazio";if(k==="excluido")return"sim";if(k==="ativo")return v?"liberado":"desligado";if(k==="cargo")return CARGOS[v]||v;if(k==="logo")return"imagem";if(DINH.includes(k)&&typeof v==="number")return brl(v);if(k==="forma")return FORMAS[v]||v;if(k==="mov")return v==="saida"?"saída":"entrada";if(k==="data"||k==="val")return dataBR(v);return String(v).slice(0,120)}
+function audMud(a){const A=a.antes||{},D=a.depois||{};if(!a.antes&&a.col!=="equipe")return"";
+  return Object.keys({...A,...D}).filter(k=>CAMPO[k]&&JSON.stringify(A[k])!==JSON.stringify(D[k])).map(k=>`<div class="mud"><span>${CAMPO[k]}</span> ${a.antes?`<s>${esc(audValor(k,A[k]))}</s> → `:""}<b>${esc(audValor(k,D[k]))}</b></div>`).join("")}
+async function carregarAud(){
+  if(!gerencia())return;$("#au-lista").innerHTML=`<p style="color:var(--mut)">Carregando…</p>`;
+  try{AUD=await store.auditoria(new Date($("#au-de").value+"T00:00"),new Date($("#au-ate").value+"T23:59:59.999"),audLim);desenharAud()}
+  catch(err){$("#au-lista").innerHTML=vazio(err?.code==="permission-denied"?"Seu cargo não vê a auditoria.":"Não consegui carregar. Confira a internet.")}
+}
+function desenharAud(){
+  const q=$("#au-busca").value.trim().toLowerCase(),c=$("#au-area").value,p=$("#au-quem").value;
+  const quem=[...new Set(AUD.map(a=>a.por))].sort();$("#au-quem").innerHTML=`<option value="">Todas as pessoas</option>`+quem.map(e=>`<option value="${esc(e)}" ${e===p?"selected":""}>${esc(nomeDe(e))}</option>`).join("");
+  const L=AUD.filter(a=>(!c||a.col===c)&&(!p||a.por===p)&&(!q||[a.resumo,a.acao,a.motivo,a.por].join(" ").toLowerCase().includes(q)));let dia="",out="";
+  for(const a of L){const d=new Date(ms(a.em)),k=iso(d);if(k!==dia){dia=k;out+=`<div class="day">${esc(diaNome(k))} · ${esc(dataBR(k))}</div>`}
+    const forte=/estornou|reabriu|apagou|lixeira|cancelou|restaurou/.test(a.acao);
+    const tarde=a.aparelho&&ms(a.em)-a.aparelho>600000?` · feito às ${new Date(a.aparelho).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} no aparelho`:"";
+    out+=`<div class="aud ${forte?"forte":""}"><div class="h">${pad(d.getHours())}:${pad(d.getMinutes())}</div><div><div class="n"><b>${esc(nomeDe(a.por))}</b> ${esc(a.acao)} <span class="tag">${esc(COLN[a.col]||a.col)}</span></div><div class="m">${esc(a.resumo||"")}${esc(tarde)}</div>${a.motivo?`<div class="m">Motivo: <b>${esc(a.motivo)}</b></div>`:""}${audMud(a)}</div></div>`}
+  $("#au-lista").innerHTML=(out||vazio("Nada registrado nesse período."))+(AUD.length>=audLim?`<button class="btn sec full" id="au-mais" style="margin-top:12px">Carregar mais</button>`:"");
+}
+$("#au-lista").addEventListener("click",e=>{if(e.target.id==="au-mais"){audLim+=300;carregarAud()}});
+for(const i of ["#au-de","#au-ate"])$(i).addEventListener("change",()=>{audLim=200;if($("#au-de").value&&$("#au-ate").value)carregarAud()});
+$("#au-busca").addEventListener("input",desenharAud);$("#au-area").addEventListener("change",desenharAud);$("#au-quem").addEventListener("change",desenharAud);
+
+/* ---------- EQUIPE ---------- */
+let eqAtual=null;
+async function regAud(acao,col,docu,resumo,antes,depois){const{F,db,auth}=store,id=uid(),u=auth.currentUser;
+  await F.setDoc(F.doc(db,"lojas",LOJA.id,"auditoria",id),{id,em:F.serverTimestamp(),uid:u.uid,por:u.email,acao,col,doc:docu,resumo:resumo.slice(0,300),aparelho:Date.now(),antes,depois})}
+async function carregarEquipe(){if(store.modo!=="nuvem"||!chefe()||!LOJA?.id)return;const{F,db}=store;
+  try{EQUIPE=(await F.getDocs(F.query(F.collection(db,"usuarios"),F.where("loja","==",LOJA.id)))).docs.map(d=>({...d.data(),uid:d.id}));if(atual==="equipe")renderEquipe();if(atual==="caixa")renderCaixa()}catch{if(atual==="equipe")$("#eq-lista").innerHTML=vazio("Não consegui carregar a equipe. Confira a internet.")}}
+function renderEquipe(){const eu=store.auth?.currentUser?.uid;
+  $("#eq-lista").innerHTML=EQUIPE.length?EQUIPE.slice().sort((a,b)=>(a.ativo===false)-(b.ativo===false)||(a.nome||a.email||"").localeCompare(b.nome||b.email||"")).map(p=>`<div class="row"><div class="x"><div class="n">${esc(p.nome||p.email)} ${p.ativo===false?'<span class="tag bad">Desligado</span>':`<span class="tag ok">${esc(CARGOS[p.cargo||"admin"])}</span>`}</div><div class="m">${esc(p.email||"")}${p.uid===eu?" · você":""}</div></div>${p.uid===eu?"":`<button class="btn sec sm" data-eq="${esc(p.uid)}">Editar</button>`}</div>`).join(""):vazio(store.modo==="nuvem"?"Carregando…":"A equipe só funciona com a nuvem ligada.")}
+function abrirEq(p){eqAtual=p||null;$("#f-eq").reset();$("#eq-err").textContent="";$("#d-eq-t").textContent=p?"Editar funcionário":"Novo funcionário";$("#eq-novo-box").hidden=!!p;$("#eq-nome").value=p?.nome||"";$("#eq-cargo").value=p?p.cargo||"admin":"operador";
+  $("#eq-tirar").hidden=!p;$("#eq-tirar").textContent=p?.ativo===false?"Liberar acesso":"Desligar";$("#eq-tirar").className="btn "+(p?.ativo===false?"sec":"del");$("#d-eq").showModal()}
+$("#eq-novo").addEventListener("click",()=>abrirEq());
+$("#eq-lista").addEventListener("click",e=>{const b=e.target.closest("[data-eq]");if(b)abrirEq(EQUIPE.find(p=>p.uid===b.dataset.eq))});
+async function mudarEq(m,acao){const{F,db}=store,p=eqAtual,a={},d={};for(const k in m){a[k]=k==="cargo"?p.cargo||"admin":k==="ativo"?p.ativo!==false:p[k]||"";d[k]=m[k]}
+  await F.updateDoc(F.doc(db,"usuarios",p.uid),m);await regAud(acao,"equipe",p.uid,m.nome||p.nome||p.email||"",a,d);await carregarEquipe()}
+$("#f-eq").addEventListener("submit",async e=>{e.preventDefault();const nome=$("#eq-nome").value.trim(),cargo=$("#eq-cargo").value,email=$("#eq-email").value.trim(),senha=$("#eq-senha").value;
+  if(!nome){$("#eq-err").textContent="Falta o nome.";return}if(!eqAtual&&(!email||senha.length<8)){$("#eq-err").textContent="Preencha o e-mail e uma senha de pelo menos 8 caracteres.";return}
+  $("#eq-salvar").disabled=true;try{if(eqAtual)await mudarEq({nome,cargo},"mudou o funcionário");else{const id=await criarLogin(LOJA.id,email,senha,{nome,cargo,ativo:true});await regAud("criou o login","equipe",id,nome,null,{nome,cargo});await carregarEquipe()}
+    $("#d-eq").close();toast(eqAtual?"Funcionário atualizado":"Login criado. Passe o e-mail e a senha para "+nome)}catch(err){$("#eq-err").textContent=erroAuth(err.code||err.message)}finally{$("#eq-salvar").disabled=false}});
+$("#eq-tirar").addEventListener("click",async()=>{const on=eqAtual.ativo===false;if(!on&&!confirm(`Desligar ${eqAtual.nome||eqAtual.email}? O login para de funcionar na hora. O histórico da pessoa continua guardado.`))return;
+  try{await mudarEq({ativo:on},on?"liberou o acesso":"desligou o funcionário");$("#d-eq").close();toast(on?"Acesso liberado":"Funcionário desligado")}catch(err){$("#eq-err").textContent=erroAuth(err.code||err.message)}});
 
 /* ---------- SEGURANÇA ---------- */
 function renderSeg(){
@@ -1163,10 +1325,10 @@ function renderSeg(){
   :`<h2 style="font-size:22px">Modo teste: dados só neste aparelho</h2><p style="color:var(--mut);margin:4px 0 0">Este sistema ainda não está ligado à nuvem. Se o navegador for limpo ou o celular for trocado, os dados somem. Baixe uma cópia de segurança com frequência até a nuvem ser ligada.</p>`;
   $("#seg-sair").hidden=!nuvem;
   const nomeItem=(c,o)=>c==="agenda"?`Agendamento: ${o.pet} (${o.tutor}) ${dataBR(o.data)} ${o.hora}`:c==="orcamentos"?`Orçamento nº ${o.num}: ${o.tutor} · ${brl(o.total)}`:c==="caixa"?(o.tipo==="abertura"?`Caixa de ${dataBR(o.data)}`:`Caixa ${dataBR(o.data)}: ${o.mov==="saida"?"saída":"entrada"} ${o.desc} · ${brl(o.valor)}`):`Produto: ${o.nome}`;
-  const L=COLS.flatMap(c=>LIX[c].map(o=>({c,o}))).sort((a,b)=>b.o.excluido-a.o.excluido);
-  $("#lix-lista").innerHTML=L.length?L.map(({c,o})=>`<div class="row"><div class="x"><div class="n">${esc(nomeItem(c,o))}</div><div class="m">Apagado em ${esc(new Date(o.excluido).toLocaleString("pt-BR"))}</div></div><button class="btn sm" data-rest="${esc(c)}|${esc(o.id)}">Recuperar</button><button class="btn del sm" data-kill="${esc(c)}|${esc(o.id)}" aria-label="Apagar de vez">Apagar de vez</button></div>`).join(""):`<p style="margin:0;color:var(--mut)">A lixeira está vazia.</p>`;
+  const L=COLS.filter(c=>c!=="caixa").flatMap(c=>LIX[c].map(o=>({c,o}))).sort((a,b)=>b.o.excluido-a.o.excluido);
+  $("#lix-lista").innerHTML=L.length?L.map(({c,o})=>`<div class="row"><div class="x"><div class="n">${esc(nomeItem(c,o))}</div><div class="m">Apagado em ${esc(new Date(o.excluido).toLocaleString("pt-BR"))}</div></div><button class="btn sm" data-rest="${esc(c)}|${esc(o.id)}">Recuperar</button>${chefe()?`<button class="btn del sm" data-kill="${esc(c)}|${esc(o.id)}">Apagar de vez</button>`:""}</div>`).join(""):`<p style="margin:0;color:var(--mut)">A lixeira está vazia.</p>`;
   const fk=nuvem&&LOJA?.id?Object.keys(localStorage).filter(x=>x.startsWith("bp-foto-"+LOJA.id+"-")).sort().reverse():[];
-  $("#fotos-card").hidden=!nuvem;
+  $("#fotos-card").hidden=!nuvem||!chefe();
   $("#fotos-lista").innerHTML=fk.length?fk.map(k=>{let n=0;try{const d=JSON.parse(localStorage.getItem(k));n=COLS.reduce((s,c)=>s+(d[c]||[]).length,0)}catch{}return`<div class="row"><div class="x"><div class="n">${esc(dataBR(k.slice(-10)))}</div><div class="m">${n} registros</div></div><button class="btn sec sm" data-foto="${esc(k)}">Restaurar</button></div>`}).join(""):`<p style="margin:0;color:var(--mut)">A primeira cópia é feita hoje, alguns segundos depois de abrir o sistema.</p>`;
   const u=localStorage.getItem("bp-ultimo-backup");$("#bk-ultimo").textContent=u?"Última cópia baixada neste aparelho: "+new Date(+u).toLocaleString("pt-BR"):"Nenhuma cópia baixada neste aparelho ainda.";
 }
@@ -1184,7 +1346,7 @@ $("#bk-arq").addEventListener("change",async e=>{
   }catch{toast("Esse arquivo não é uma cópia do Balcão Pro.")}
 });
 $("#lix-lista").addEventListener("click",async e=>{const r=e.target.closest("[data-rest]"),k=e.target.closest("[data-kill]");const[c,id]=((r||k)?.dataset.rest||(r||k)?.dataset.kill||"|").split("|");const o=LIX[c]?.find(x=>x.id===id);if(!o)return;
-  if(r){const n={...o};delete n.excluido;await store.save(c,n);toast("Recuperado")}
+  if(r){const n={...o};delete n.excluido;await store.save(c,n,"recuperou da lixeira");toast("Recuperado")}
   if(k){if(!confirm("Apagar de vez? Isso não pode ser desfeito."))return;await store.destroy(c,id);toast("Apagado de vez")}});
 $("#fotos-lista").addEventListener("click",async e=>{const b=e.target.closest("[data-foto]");if(!b)return;try{const d=JSON.parse(localStorage.getItem(b.dataset.foto));
   if(!confirm(`Restaurar a cópia de ${dataBR(b.dataset.foto.slice(-10))}? Os itens dela voltam como estavam naquele dia. Itens criados depois continuam.`))return;await store.replaceAll(d);toast("Cópia restaurada")}catch{toast("Não foi possível ler essa cópia.")}});
@@ -1226,14 +1388,14 @@ function abrirAd(l){
 $("#ad-logo").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
   const img=await createImageBitmap(f);const k=Math.min(1,240/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   adLogo=c.toDataURL("image/png");if(adLogo.length>150000)adLogo=c.toDataURL("image/webp",.85);$("#ad-prev").src=adLogo;$("#ad-prev").style.display="block"});
-async function criarLogin(lojaId,email,senha){
+async function criarLogin(lojaId,email,senha,extra={cargo:"admin"}){
   const {initializeApp,getApps}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
   const sec=getApps().find(a=>a.name==="cadastro")||initializeApp(FIREBASE_CONFIG,"cadastro");
   const sa=store.A.getAuth(sec);
   if(window.__BP_EMULADOR&&!sa.emulatorConfig)store.A.connectAuthEmulator(sa,"http://127.0.0.1:9099",{disableWarnings:true});
   const cred=await store.A.createUserWithEmailAndPassword(sa,email,senha);
-  await store.F.setDoc(store.F.doc(store.db,"usuarios",cred.user.uid),{loja:lojaId,email,criado:Date.now()});
-  await store.A.signOut(sa);
+  await store.F.setDoc(store.F.doc(store.db,"usuarios",cred.user.uid),{loja:lojaId,email,criado:Date.now(),...extra});
+  await store.A.signOut(sa);return cred.user.uid;
 }
 const erroAuth=c=>({"auth/email-already-in-use":"Esse e-mail já tem login.","auth/invalid-email":"E-mail inválido.","auth/weak-password":"Senha muito curta (mínimo 6)."}[c]||"Erro: "+c);
 $("#ad-novo").addEventListener("click",()=>abrirAd());
@@ -1267,10 +1429,10 @@ $("#ad-lista").addEventListener("click",async e=>{const F=store.F;
 });
 
 /* ---------- salvar com aviso ---------- */
-async function salvar(c,o,msg){try{await store.save(c,o);if(msg)toast(msg)}catch(err){toast("Não salvou: "+(err.code||err.message))}}
+async function salvar(c,o,msg,acao,motivo){try{await store.save(c,o,acao,motivo);if(msg)toast(msg)}catch(err){toast("Não salvou: "+(err.code||err.message))}}
 /* "Apagar" manda para a lixeira (dá para recuperar). Só some de vez pela lixeira. */
-async function apagar(c,id,msg){const o=DB[c].find(x=>x.id===id);if(!o)return;try{await store.save(c,{...o,excluido:Date.now()});toast((msg||"Apagado")+" · está na lixeira")}catch(err){toast("Não apagou: "+(err.code||err.message))}}
-function falhaGravar(err){toast(err?.code==="permission-denied"?"Sem permissão para salvar. Verifique a assinatura ou entre de novo.":"Não salvou: "+(err?.code||err?.message))}
+async function apagar(c,id,msg){const o=DB[c].find(x=>x.id===id);if(!o)return;try{await store.save(c,{...o,excluido:Date.now()},"mandou para a lixeira");toast((msg||"Apagado")+" · está na lixeira")}catch(err){toast("Não apagou: "+(err.code||err.message))}}
+function falhaGravar(err){toast(err?.code==="permission-denied"?"Não salvou: seu cargo não permite, ou isso já foi mudado em outro aparelho.":"Não salvou: "+(err?.code||err?.message))}
 /* Cópia automática: 1 por dia em cada aparelho, guarda as últimas 7 */
 function fotoDiaria(){clearTimeout(fotoDiaria.t);fotoDiaria.t=setTimeout(()=>{try{if(!LOJA?.id||store.modo!=="nuvem")return;const k="bp-foto-"+LOJA.id+"-"+hojeISO();
   const d={sistema:"Balcão Pro",loja:LOJA.id,gerado:new Date().toISOString()};for(const c of COLS)d[c]=todos(c);
@@ -1284,12 +1446,12 @@ if(!FIREBASE_CONFIG){
   LOJA=LOJA_TESTE;aplicarMarca();
   store=localStore();$("#modo").textContent="Modo teste";$("#modo").className="pill warn";$("#app").hidden=false;go($("#v-"+start)&&start!=="admin"?start:"inicio");
 }else{
-  let unLoja=null,unLojas=null;
+  let unLoja=null,unLojas=null,unPerfil=null;
   const telas=t=>{$("#login").hidden=t!=="login";$("#app").hidden=t!=="app";$("#bloq").hidden=t!=="bloq"};
   try{
     store=await cloudStore();const{F,A,auth,db}=store;
     A.onAuthStateChanged(auth,async u=>{
-      store.stop();unLoja?.();unLojas?.();unLoja=unLojas=null;for(const c of COLS)separar(c,[]);
+      store.stop();unLoja?.();unLojas?.();unPerfil?.();unLoja=unLojas=unPerfil=null;EQUIPE=[];AUD=[];for(const c of COLS)separar(c,[]);
       if(!u){LOJA=null;aplicarMarca();telas("login");return}
       souAdmin=ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||"").toLowerCase());
       $("#nav-admin").hidden=!souAdmin;document.querySelector("nav.tabs").classList.toggle("adm",souAdmin);
@@ -1297,11 +1459,14 @@ if(!FIREBASE_CONFIG){
       let perfil=null;try{const p=await F.getDoc(F.doc(db,"usuarios",u.uid));perfil=p.exists()?p.data():null}catch{}
       if(!perfil){if(souAdmin){LOJA={id:"",nome:"Balcão Pro",sub:"Painel do dono",logo:BP_LOGO,tema:"balcao"};aplicarMarca();telas("app");go("admin");return}
         $("#bloq-txt").textContent="Este login ainda não está ligado a nenhuma empresa. Fale com o suporte do Balcão Pro.";telas("bloq");return}
+      if(perfil.ativo===false){$("#bloq-txt").textContent="Este login foi desligado pela empresa.";telas("bloq");return}
+      CARGO=perfil.cargo||"admin";aplicarCargo();
+      unPerfil=F.onSnapshot(F.doc(db,"usuarios",u.uid),p=>{const d=p.data();if(!d||p.metadata.fromCache)return;if(d.ativo===false||(d.cargo||"admin")!==CARGO||d.loja!==perfil.loja)location.reload()},()=>{});
       unLoja=F.onSnapshot(F.doc(db,"lojas",perfil.loja),sn=>{
         LOJA={...(sn.data()||{}),id:perfil.loja};aplicarMarca();
         if(!LOJA.ativo){store.stop();$("#bloq-txt").textContent=`O acesso de ${LOJA.nome||"sua empresa"} está pausado. Seus dados continuam guardados e voltam assim que a assinatura for regularizada.`;telas("bloq");return}
         if(!$("#app").hidden&&store.ativo)return;
-        store.ativo=true;store.start();telas("app");go($("#v-"+start)&&(start!=="admin"||souAdmin)?start:"inicio");
+        store.ativo=true;store.start();telas("app");carregarEquipe();go($("#v-"+start)&&(start!=="admin"||souAdmin)?start:"inicio");
       },()=>{$("#bloq-txt").textContent="Não foi possível abrir os dados da empresa.";telas("bloq")});
     });
   }catch(err){document.body.innerHTML=`<div class="login"><div class="box"><h1>Sem conexão</h1><p>Não foi possível abrir o sistema. Verifique a internet e tente de novo.</p><small style="color:#999">${esc(err?.message||err)}</small><button class="btn" onclick="location.reload()">Tentar de novo</button></div></div>`}

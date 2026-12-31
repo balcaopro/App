@@ -1,0 +1,155 @@
+rules_version = '2';
+// Balcão Pro+ · regras de acesso (versão 2: caixa travado, auditoria, cargos)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Dono do Balcão Pro+ (igual ao ADMIN_EMAILS do index.html)
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email in ['balcaopro2026@gmail.com'];
+    }
+    function logado() { return request.auth != null; }
+    function perfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function membro(loja) {
+      return logado() && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && perfil().loja == loja && perfil().get('ativo', true) == true;
+    }
+    // Login antigo, sem cargo, é administrador da empresa.
+    function cargo() { return perfil().get('cargo', 'admin'); }
+    function gerencia(loja) { return membro(loja) && cargo() in ['admin', 'gerente']; }
+    function chefe(loja) { return membro(loja) && cargo() == 'admin'; }
+
+    function noPrazo(l) {
+      return l.get('bloqAuto', false) != true || l.get('venceEm', '') == ''
+        || request.time < timestamp.date(int(l.venceEm[0:4]), int(l.venceEm[5:7]), int(l.venceEm[8:10])) + duration.value(6, 'd');
+    }
+    function ativa(loja) {
+      let l = get(/databases/$(database)/documents/lojas/$(loja)).data;
+      return l.ativo == true && noPrazo(l);
+    }
+    function usa(loja) { return membro(loja) && ativa(loja); }
+    function texto(d, campo) { return campo in d && d[campo] is string && d[campo].size() > 0 && d[campo].size() <= 300; }
+
+    // Campos obrigatórios: impede gravar um item "em branco" por cima de um bom.
+    function valido(colecao, doc, d) {
+      return d.id == doc
+        && d.size() <= 40
+        && (!('obs' in d) || (d.obs is string && d.obs.size() <= 3000))
+        && (!('excluido' in d) || d.excluido is number)
+        && (
+          (colecao == 'agenda' && texto(d, 'tutor') && texto(d, 'pet') && texto(d, 'data') && texto(d, 'hora')) ||
+          (colecao == 'orcamentos' && texto(d, 'tutor') && d.itens is list && d.itens.size() <= 100 && d.num is number) ||
+          (colecao == 'estoque' && texto(d, 'nome') && d.qtd is number)
+        );
+    }
+
+    // Versão das regras: não guarda nada, só permite conferir de fora se esta versão está publicada.
+    match /publico/regras-v2 { allow get: if true; }
+
+    match /usuarios/{uid} {
+      function cargoOk(d) { return d.get('cargo', 'admin') in ['admin', 'gerente', 'operador']; }
+      allow read: if logado() && (request.auth.uid == uid || isAdmin() || chefe(resource.data.loja));
+      allow write: if isAdmin();
+      // O administrador da empresa cuida só da própria equipe, e nunca do próprio cargo.
+      allow create: if logado() && uid != request.auth.uid && usa(request.resource.data.loja) && cargo() == 'admin'
+        && cargoOk(request.resource.data) && request.resource.data.keys().hasOnly(['loja', 'email', 'nome', 'cargo', 'ativo', 'criado']);
+      allow update: if logado() && uid != request.auth.uid && usa(resource.data.loja) && cargo() == 'admin'
+        && cargoOk(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'cargo', 'ativo']);
+    }
+
+    match /lojas/{loja} {
+      allow read: if isAdmin() || membro(loja);
+      allow write: if isAdmin();
+      // O administrador da empresa muda a aparência e os contatos. Assinatura e bloqueio, não.
+      allow update: if usa(loja) && cargo() == 'admin'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'sub', 'zap', 'endereco', 'logo', 'tema'])
+        && texto(request.resource.data, 'nome') && request.resource.data.get('logo', '').size() < 250000;
+
+      // O dono do sistema NÃO lê os clientes das empresas (privacidade e LGPD).
+      match /{colecao}/{doc} {
+        allow read: if colecao in ['agenda', 'orcamentos', 'estoque', 'caixa', 'estado'] && usa(loja);
+        allow create, update: if colecao in ['agenda', 'orcamentos', 'estoque'] && usa(loja)
+                              && valido(colecao, doc, request.resource.data);
+        // Só o administrador apaga de vez, e só o que já está na lixeira.
+        allow delete: if colecao in ['agenda', 'orcamentos', 'estoque'] && usa(loja) && cargo() == 'admin'
+                      && ('excluido' in resource.data);
+      }
+
+      // ===== CAIXA: nada é apagado; toda gravação leva junto um registro de auditoria idêntico =====
+      function cx(id) { return /databases/$(database)/documents/lojas/$(loja)/caixa/$(id); }
+      function au(id) { return /databases/$(database)/documents/lojas/$(loja)/auditoria/$(id); }
+      function estado() { return /databases/$(database)/documents/lojas/$(loja)/estado/caixa; }
+      function auditado(doc, d, antes) {
+        let a = getAfter(au(d.aud)).data;
+        return !exists(au(d.aud)) && a.col == 'caixa' && a.doc == doc && a.depois == d && a.antes == antes;
+      }
+      function baseCaixa(doc, d) {
+        return d.id == doc && d.size() <= 40 && texto(d, 'data') && d.valor is number && d.valor >= 0 && d.por == request.auth.token.email;
+      }
+      function novaAbertura(doc, d) {
+        return d.tipo == 'abertura' && !('fechadoEm' in d) && !('excluido' in d) && getAfter(estado()).data.aberto == doc;
+      }
+      function novoMov(d) {
+        return d.tipo == 'mov' && d.valor > 0 && texto(d, 'desc') && d.mov in ['entrada', 'saida'] && !('excluido' in d)
+          && d.srv == request.time && get(cx(d.sessao)).data.tipo == 'abertura' && !('excluido' in get(cx(d.sessao)).data);
+      }
+      function estornoOk(doc, d) {
+        let o = get(cx(d.estornoDe)).data;
+        return cargo() in ['admin', 'gerente'] && doc == 'est-' + d.estornoDe && texto(d, 'motivo')
+          && o.tipo == 'mov' && !('estornoDe' in o) && o.valor == d.valor && o.mov == d.mov && o.forma == d.forma && o.sessao == d.sessao
+          && !('fechadoEm' in get(cx(d.sessao)).data);
+      }
+      function fecha(doc, d, r) {
+        return !('fechadoEm' in r) && 'fechadoEm' in d && d.fechadoSrv == request.time && d.contado is number && d.contado >= 0
+          && d.diff(r).affectedKeys().hasOnly(['fechadoEm', 'fechadoSrv', 'esperado', 'contado', 'dif', 'obsFech', 'atualizado', 'por', 'aud'])
+          && getAfter(estado()).data.aberto != doc;
+      }
+      function reabre(doc, d, r) {
+        return cargo() in ['admin', 'gerente'] && 'fechadoEm' in r && !('fechadoEm' in d) && texto(getAfter(au(d.aud)).data, 'motivo')
+          && d.diff(r).affectedKeys().hasOnly(['fechadoEm', 'fechadoSrv', 'esperado', 'contado', 'dif', 'obsFech', 'atualizado', 'por', 'aud', 'reaberturas'])
+          && d.reaberturas == r.get('reaberturas', 0) + 1
+          && getAfter(estado()).data.aberto == doc;
+      }
+      function cancela(doc, d, r) {
+        return cargo() in ['admin', 'gerente'] && !('fechadoEm' in r) && 'excluido' in d && d.excluido is number
+          && d.diff(r).affectedKeys().hasOnly(['excluido', 'atualizado', 'por', 'aud'])
+          && getAfter(estado()).data.aberto != doc;
+      }
+      match /caixa/{doc} {
+        allow create: if usa(loja) && baseCaixa(doc, request.resource.data)
+          && auditado(doc, request.resource.data, null)
+          && (novaAbertura(doc, request.resource.data)
+            || (novoMov(request.resource.data) && (!('estornoDe' in request.resource.data) || estornoOk(doc, request.resource.data))));
+        allow update: if usa(loja) && resource.data.tipo == 'abertura' && !('excluido' in resource.data)
+          && baseCaixa(doc, request.resource.data) && auditado(doc, request.resource.data, resource.data)
+          && (fecha(doc, request.resource.data, resource.data) || reabre(doc, request.resource.data, resource.data) || cancela(doc, request.resource.data, resource.data));
+      }
+
+      // Qual caixa está aberto: garante um só por vez, mesmo com vários aparelhos.
+      match /estado/caixa {
+        function livre(id) { let c = getAfter(cx(id)).data; return 'fechadoEm' in c || 'excluido' in c; }
+        allow create, update: if usa(loja) && request.resource.data.keys().hasOnly(['aberto']) && request.resource.data.aberto is string
+          && (request.resource.data.aberto == ''
+            ? (resource == null || resource.data.aberto == '' || livre(resource.data.aberto))
+            : ((resource == null || resource.data.aberto in ['', request.resource.data.aberto])
+               && getAfter(cx(request.resource.data.aberto)).data.tipo == 'abertura' && !livre(request.resource.data.aberto)));
+      }
+
+      // Auditoria: só acrescenta. Ninguém altera nem apaga, nem o administrador.
+      match /auditoria/{id} {
+        allow read: if usa(loja) && cargo() in ['admin', 'gerente'];
+        allow create: if usa(loja)
+          && request.resource.data.keys().hasOnly(['id', 'em', 'uid', 'por', 'acao', 'col', 'doc', 'resumo', 'motivo', 'antes', 'depois', 'aparelho'])
+          && request.resource.data.id == id && request.resource.data.em == request.time
+          && request.resource.data.uid == request.auth.uid && request.resource.data.por == request.auth.token.email
+          && texto(request.resource.data, 'acao') && texto(request.resource.data, 'col') && texto(request.resource.data, 'doc')
+          && (request.resource.data.col != 'caixa' || getAfter(cx(request.resource.data.doc)).data.aud == id);
+      }
+    }
+
+    // Qualquer outro caminho: bloqueado.
+    match /{caminho=**} {
+      allow read, write: if false;
+    }
+  }
+}
